@@ -64,6 +64,10 @@ You don't need to move countries to do this. But you do need to change your envi
 
 Maybe you think I'm wrong about AI. Fine. Reinvent yourself anyway. If I'm wrong, you've lost nothing. You can still write code. If I'm right and you didn't, you've lost a lot.
 
-The world is changing. Arguing over whether this is good or bad is moot. It is the new reality. It will take time to adjust, for both companies and individuals. Much of it will be knee-jerk. Some will overcorrect. Others won't adjust fast enough. The jury is still out. But looking backwards sentimentally is not going to help.
+The world is changing. Arguing over whether this is good or bad is moot. It is the new reality. It will take time to adjust, for both companies and individuals. Much of it will be knee-jerk. Some will overcorrect. Others won't adjust fast enough.
+
+Remember Blockbuster? In 2000, it was offered the chance to buy Netflix for $50 million. It passed. Blockbuster saw itself as a chain of video stores. That was its identity. By the time it accepted that people wanted to stream movies at home, it was too late. Ten years later, it filed for bankruptcy.
+
+The jury is still out. But looking backwards sentimentally is not going to help.
 
 This is why we need to keep our identity small and keep reinventing ourselves. It is the only way to survive and thrive.
