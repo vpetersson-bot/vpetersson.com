@@ -1,7 +1,7 @@
 ---
 slug: the-importance-of-reinventing-yourself
 title: "The Importance of Reinventing Yourself"
-date: '2026-11-28T09:00:00Z'
+date: '2026-11-30T09:00:00Z'
 description: "Paul Graham told us to keep our identity small. I'd add a second rule: reinvent yourself. I've done it three times, from small-town Sweden to the navy, Silicon Valley and London. AI is forcing a lot of engineers and designers to do it now, whether they want to or not."
 tags:
 - ai
