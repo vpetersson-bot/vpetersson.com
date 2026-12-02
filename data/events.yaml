@@ -7,6 +7,11 @@
 # after the dated ones in their year, in file order.
 - year: 2026
   events:
+    - type: press
+      publication: invidis
+      title: "Haynes Column: Cyber Threats Are Real, So Why Do So Few Digital Signage CMS Companies Have Strong Safeguards?"
+      date: "2026-12-02"
+      link: https://invidis.com/news/2026/12/haynes-column-cyber-threats-are-real-so-why-do-so-few-digital-signage-cms-companies-have-strong-safeguards/
     - type: panel
       event: IoT Security Foundation webinar
       location: Virtual
