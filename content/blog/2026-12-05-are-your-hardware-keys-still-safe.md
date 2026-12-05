@@ -12,6 +12,8 @@ tags:
 - post-quantum
 ---
 
+**Update (2026-12-05):** Bruce Schneier has [weighed in](https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html). He reads the NSA's guidance as a break of elliptic curve systems, "almost certainly not a break that exposes operational systems," but one that weakens the current parameters. He doesn't think the panicked statements are warranted, but says "this seems real and important." He also makes a point I hadn't considered. The post-quantum algorithms we're all being told to move to are newer and less studied, so they're probably more exposed to AI cryptanalysis, not less. That's one more reason to favor hybrid schemes during the transition. And in a later update to his post, he says a reliable source told him that P-256 was broken. He doesn't know the details, and as he points out, the details matter. It's still second-hand, but it fits the reading in this post: treat P-256 as suspect, and migrate on a plan rather than in a panic.
+
 Your YubiKey is still one of the best defenses against credential phishing you can buy. It also relies on cryptography that is suddenly under a lot of scrutiny. Both of these things are true at the same time, and that's what makes this week's news so awkward.
 
 And it's not just YubiKeys. The TPM in your laptop, the secure element in your phone and the HSMs in your data center lean on many of the same curves.
@@ -202,6 +204,7 @@ So don't ditch your YubiKey, or your TPM. Audit what you're using them for.
 - Yubico, [Security advisory YSA-2024-03](https://www.yubico.com/support/security-advisories/ysa-2024-03/)
 - Yubico, [YubiKey Manager documentation](https://docs.yubico.com/software/yubikey/tools/ykman/)
 - Corbado, [Are Passkeys quantum safe?](https://www.corbado.com/blog/are-passkeys-quantum-safe)
+- Bruce Schneier, [NSA Urging Rapid Transition to Post-Quantum Cryptography](https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html), December 3
 - Matthew Garrett, [What do we do with keys?](https://codon.org.uk/~mjg59/blog/p/what-do-we-do-with-keys/), December 4
 - TCG, [PC Client Platform TPM Profile 1.06](https://trustedcomputinggroup.org/wp-content/uploads/TCG-PC-Client-Platform-TPM-Profile-for-TPM-2.0-Version-1.06-Revision-32_5April24.pdf) and [PQC in the TPM library specification](https://trustedcomputinggroup.org/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks/)
 - Microsoft, [How Windows uses the TPM](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/how-windows-uses-the-tpm)
