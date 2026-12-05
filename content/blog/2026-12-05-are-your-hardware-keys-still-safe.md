@@ -1,17 +1,20 @@
 ---
-slug: is-your-yubikey-still-safe
-title: "Is Your YubiKey Still Safe? Steelmanning the NSA Panic"
+slug: are-your-hardware-keys-still-safe
+title: "Are Your Hardware Keys Still Safe? Steelmanning the NSA Panic"
 date: '2026-12-05T08:00:00Z'
 draft: true
-description: "Your YubiKey is still one of the best defenses against phishing you can buy. It also relies on cryptography that is suddenly under a lot of scrutiny. I built the strongest case that YubiKeys are in trouble, tried to break it, and ended up with an audit list."
+description: "YubiKeys, TPMs, phone secure elements and HSMs all lean on cryptography that is suddenly under a lot of scrutiny. I built the strongest case that hardware keys are in trouble, tried to break it, and ended up with an audit list."
 tags:
 - security
 - cryptography
 - yubikey
+- tpm
 - post-quantum
 ---
 
 Your YubiKey is still one of the best defenses against credential phishing you can buy. It also relies on cryptography that is suddenly under a lot of scrutiny. Both of these things are true at the same time, and that's what makes this week's news so awkward.
+
+And it's not just YubiKeys. The TPM in your laptop, the secure element in your phone and the HSMs in your data center lean on many of the same curves.
 
 ## What happened this week
 
@@ -21,9 +24,9 @@ The same day, the NSA, CISA and the White House cyber office put out a [joint st
 
 Nobody has publicly said what broke. So everyone is reading tea leaves. One of the more careful readings comes from Filippo Valsorda, who maintains Go's cryptographic libraries. His conclusion is that 256-bit elliptic curves are [likely broken or substantially weaker than previously believed](https://words.filippo.io/nsa-advisory/). If he's right, P-256 and the Curve25519 family (including Ed25519) are among the algorithms worth reassessing.
 
-Why does this matter for your YubiKey? Every YubiKey 5 supports P-256, and it's widely used for FIDO authentication. Newer firmware also supports Ed25519. What the other applications on the device use depends on how they were provisioned.
+Why does this matter for your YubiKey? Every YubiKey 5 supports P-256, and it's widely used for FIDO authentication. Newer firmware also supports Ed25519. What the other applications on the device use depends on how they were provisioned. P-256 is also common in TPMs and phone secure elements, which I'll get to later.
 
-So I did what I'd want a vendor to do. I built the strongest case I could that YubiKeys are in trouble. Then I tried to break it.
+So I did what I'd want a vendor to do. I built the strongest case I could that YubiKeys are in trouble. Then I tried to break it. I'm using the YubiKey as the worked example because it's the hardware key most of us actually carry, but most of the reasoning carries over to other hardware.
 
 ## The steelman: your YubiKey is in trouble
 
@@ -61,7 +64,7 @@ The alarmist case is strong on circumstantial evidence. It's a lot weaker on wha
 
 So the steelman survives, but in a much narrower form. Rather than "YubiKeys are broken," it boils down to this: **long-lived credentials that depend on suspect 256-bit curves deserve a fresh risk assessment, especially where the public keys are easy to get hold of or the consequences of compromise are severe.**
 
-## The audit, function by function
+## The YubiKey audit, function by function
 
 A YubiKey is really several products in one shell, and they don't share a risk profile. The table below describes what happens if the suspected weakness turns out to be practical. It's not a list of demonstrated YubiKey vulnerabilities.
 
@@ -88,17 +91,34 @@ A few things didn't fit in the table.
 
 **Your firmware decides your options.** Below 5.7, there's no RSA-3072 or RSA-4096 in PIV. Below 5.6, there's no P-384 in FIDO2. And no existing YubiKey 5 can be updated to add ML-DSA. On top of that, just because the device supports an algorithm doesn't mean the application using it does.
 
+## It's not just YubiKeys
+
+To be clear, the advisory doesn't name any hardware. There's no mention of TPMs, HSMs, secure elements or tokens. What it does say is to inventory identity credentials, update firmware to enable PQC, and "Record products that cannot be upgraded as a risk." That last line is the one that matters here. Everything below is my read of how the same curve question plays out on other hardware, not something the NSA said.
+
+**TPMs.** The TPM in your laptop backs a lot more than you might think. On Windows, that includes Windows Hello for Business (where recent versions of Windows 11 also store passkeys), BitLocker, Measured Boot and device attestation ([Microsoft](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/how-windows-uses-the-tpm)). The current TCG PC Client profile requires both P-256 and P-384, plus RSA-2048 and RSA-3072 ([TCG](https://trustedcomputinggroup.org/wp-content/uploads/TCG-PC-Client-Platform-TPM-Profile-for-TPM-2.0-Version-1.06-Revision-32_5April24.pdf)). But older TPMs often only do RSA-2048 and P-256 (more on that below). The good news is that, unlike a YubiKey, TPM firmware can be updated in the field. That's how [ROCA](https://cveawg.mitre.org/api/cve/CVE-2017-15361) was fixed back in 2017. TCG also [added ML-DSA and ML-KEM](https://trustedcomputinggroup.org/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks/) to the TPM library spec in March. What I haven't found yet is shipping PQC TPM hardware, or any confirmation that existing TPMs can get PQC through a firmware update.
+
+**Phones.** On Apple devices, P-256 is the only classical elliptic curve the Secure Enclave exposes through CryptoKit. As of iOS 26 and macOS 26, it also supports [ML-KEM and ML-DSA](https://developer.apple.com/documentation/cryptokit/secureenclave), which puts Apple ahead of most. Keep in mind that passkeys in iCloud Keychain are [synced across your devices](https://support.apple.com/en-us/102195), so they aren't bound to one Secure Enclave. On Android, StrongBox is more limited. For asymmetric keys, it [supports RSA-2048 and P-256](https://developer.android.com/privacy-and-security/keystore) and nothing else. Android 17 [adds ML-DSA to Keystore](https://blog.google/security/security-for-the-quantum-era-implementing-post-quantum-cryptography-in-android/), but in the TEE, not StrongBox.
+
+**HSMs and cloud KMS.** These are in the best shape. They're firmware-upgradable, they already support P-384 and larger RSA keys, and most now offer PQC. [AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html) has ML-DSA and ML-KEM key specs. [Thales Luna](https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption) added both in firmware, and [Utimaco](https://utimaco.com/products/firmware/quantum-protect) ships them as an in-field upgrade. Google Cloud KMS offers PQC at the [software protection level](https://docs.cloud.google.com/kms/docs/algorithms) for now, with HSM-backed PQC on its 2028 roadmap. If your HSM keys are on P-256, moving off is mostly a matter of picking a different key spec and rotating. That's real work, but it's not a hardware refresh.
+
+### A weaker key in hardware or a stronger key on disk?
+
+This is where Matthew Garrett's [What do we do with keys?](https://codon.org.uk/~mjg59/blog/p/what-do-we-do-with-keys/) is worth reading. He has been advocating for keeping device identity keys in TPMs for years, and most TPMs more than a couple of years old only do RSA-2048 and P-256. RSA-2048 works, but signing is much slower, which hurts if every mTLS request goes through the TPM. His reasoning is that extracting a key from a TPM probably costs a few tens of thousands of dollars at most. So if breaking P-256 costs more than that, he's "probably still safer keeping my weak keys in hardware than I am having strong keys on disk." The catch, as he says himself, is that nobody outside knows what breaking P-256 actually costs.
+
+I quite like this take. A P-384 key in a file on disk can be copied by any malware that lands on the machine, quietly and at scale. A P-256 key in a TPM, YubiKey or Secure Enclave forces the attacker to either get physical access or pay whatever the new cryptanalysis costs, and to pay it per key unless the work can be amortized. Until we know that number, I wouldn't pull keys out of hardware just to get a bigger curve. Upgrade within the hardware where you can (P-384 on a modern TPM, ML-DSA on the Secure Enclave), and plan the hardware refresh where you can't.
+
 ## What to do now
 
-Don't pull your YubiKeys. Don't go back to TOTP just because of the advisory. Instead, work through the list below, prioritizing by exposure, blast radius, data lifetime and how hard things are to replace.
+Don't pull your YubiKeys. Don't move keys out of hardware just to get a bigger curve. Don't go back to TOTP just because of the advisory. Instead, work through the list below, prioritizing by exposure, blast radius, data lifetime and how hard things are to replace.
 
-1. **Inventory.** Find your 256-bit curve keys, both on the device and off it. Include the algorithms used by the protocols, certificates and trust chains around them.
+1. **Inventory.** Find your 256-bit curve keys on YubiKeys, TPMs, phones and HSMs, as well as on disk. Include the algorithms used by the protocols, certificates and trust chains around them.
 2. **Prioritize long-lived encryption and critical trust anchors.** For exposed OpenPGP encryption and PIV key management keys, consider P-384 or RSA-4096 as a stopgap, and plan a real PQC migration. Re-encrypt data you control where it makes sense. Treat firmware and release signing roots as high priority when a lot depends on them downstream.
 3. **Rotate exposed signing keys.** Update the systems that verify signatures, not just the ones that produce them. Preserve independent evidence of historical signatures where you need it.
 4. **Review production SSH.** Move high-value access off suspect curves where there's a compatible alternative. Prefer hybrid ML-DSA authentication where it's supported, or PIV-backed P-384/RSA if you need hardware isolation. Test the new access before revoking the old keys. And deal with key exchange separately.
 5. **Keep your passkeys.** Keep two hardware keys enrolled where you can. Plan to enroll unaffected credentials once your providers and hardware support them, and explicitly revoke the old ones once you've migrated. High-risk organizations should look at additional independent authentication controls in the meantime.
-6. **Think twice about large hardware orders.** Yubico's [post-quantum key has been in public beta since November 3](https://www.yubico.com/pqc-beta-program/), and it isn't meant for production use. Hold off on discretionary fleet purchases if you can, but don't delay rolling out phishing-resistant MFA where you need it today. Ask your vendors about migration timelines and replacement options.
-7. **If you run a login system,** test ML-DSA support across your relying party, browsers, clients and authenticators. Prefer it in your WebAuthn algorithm parameters where you can actually verify it, with ES256 as a compatibility fallback where appropriate. Validate the negotiated algorithm, and plan for larger public keys and signatures. Track which credentials use which algorithm so you can retire the fallback later.
+6. **Think twice about large hardware orders.** Yubico's [post-quantum key has been in public beta since November 3](https://www.yubico.com/pqc-beta-program/), and it isn't meant for production use. Hold off on discretionary fleet purchases if you can, but don't delay rolling out phishing-resistant MFA where you need it today. Ask your vendors about migration timelines and replacement options. The same applies to laptops and phones you're buying partly for their TPM or secure element.
+7. **If you run HSMs or a cloud KMS,** check which key specs you're actually using. Moving to P-384, RSA-3072 or larger, or ML-DSA where it's available, is usually a key rotation rather than a hardware purchase.
+8. **If you run a login system,** test ML-DSA support across your relying party, browsers, clients and authenticators. Prefer it in your WebAuthn algorithm parameters where you can actually verify it, with ES256 as a compatibility fallback where appropriate. Validate the negotiated algorithm, and plan for larger public keys and signatures. Track which credentials use which algorithm so you can retire the fallback later.
 
 ## Start with Seth Larson's one-liners, then go further
 
@@ -151,18 +171,18 @@ This advice will age. These five open questions will decide how quickly:
 - **What the attack costs.** Every estimate of the cost so far is speculation, and operation counts alone don't tell you whether it's feasible.
 - **Whether it's generic or curve-specific.** A general enough improvement in elliptic-curve discrete logarithms could hit P-256, Curve25519 and secp256k1. A curve-specific result might only hit some of them. Reviewing Ed25519 is prudent, not proof that it's broken.
 - **Whether the work can be amortized.** An expensive one-time precomputation followed by cheap per-key recovery is a very different threat from an expensive attack against each key.
-- **What Yubico says.** Its public beta documentation describes the next-generation hardware, but there's no production ship date or trade-in plan. I'd welcome a specific assessment of the advisory and what it means for existing devices.
+- **What the hardware vendors say.** Yubico's public beta documentation describes the next-generation hardware, but there's no production ship date or trade-in plan. I haven't seen Yubico, TCG, Apple, Google or Microsoft respond to the advisory itself. I'd welcome a specific assessment of what it means for existing devices.
 - **What the FIDO ecosystem does.** ML-DSA passkeys are already showing up in software implementations, as [Corbado's survey](https://www.corbado.com/blog/are-passkeys-quantum-safe) documents, and Yubico is testing hardware support. The signal to watch for is broad production support for alternative algorithms across relying parties, browsers, clients and hardware authenticators, including attestation and credential retirement.
 
 ## The bigger lesson
 
-For a lot of us, the YubiKey is still the right tool. But some of the math it's built on may no longer hold up.
+For a lot of us, hardware-backed keys are still the right tool. But some of the math they're built on may no longer hold up.
 
 Where you control the algorithm, moving off suspect 256-bit curves is a sensible interim step for high-value, long-lived keys. Where you don't, keep your hardware-backed authentication and get ready to migrate. And remember that neither P-384 nor RSA is the end goal. Both are still classical cryptography.
 
 The lesson here isn't that hardware security keys have failed. It's that hardware-backed security and cryptographic agility are two different things. A secure element can do a great job of keeping a key inside the device, and still offer zero protection if the algorithm itself is broken mathematically.
 
-So don't ditch your YubiKey. Audit what you're using it for.
+So don't ditch your YubiKey, or your TPM. Audit what you're using them for.
 
 ## Sources
 
@@ -182,3 +202,13 @@ So don't ditch your YubiKey. Audit what you're using it for.
 - Yubico, [Security advisory YSA-2024-03](https://www.yubico.com/support/security-advisories/ysa-2024-03/)
 - Yubico, [YubiKey Manager documentation](https://docs.yubico.com/software/yubikey/tools/ykman/)
 - Corbado, [Are Passkeys quantum safe?](https://www.corbado.com/blog/are-passkeys-quantum-safe)
+- Matthew Garrett, [What do we do with keys?](https://codon.org.uk/~mjg59/blog/p/what-do-we-do-with-keys/), December 4
+- TCG, [PC Client Platform TPM Profile 1.06](https://trustedcomputinggroup.org/wp-content/uploads/TCG-PC-Client-Platform-TPM-Profile-for-TPM-2.0-Version-1.06-Revision-32_5April24.pdf) and [PQC in the TPM library specification](https://trustedcomputinggroup.org/new-computing-specification-implements-pqc-measures-to-protect-users-from-quantum-attacks/)
+- Microsoft, [How Windows uses the TPM](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/how-windows-uses-the-tpm)
+- CVE, [CVE-2017-15361 (ROCA)](https://cveawg.mitre.org/api/cve/CVE-2017-15361)
+- Apple, [CryptoKit SecureEnclave](https://developer.apple.com/documentation/cryptokit/secureenclave) and [About the security of passkeys](https://support.apple.com/en-us/102195)
+- Android, [Keystore](https://developer.android.com/privacy-and-security/keystore) and [Implementing post-quantum cryptography in Android](https://blog.google/security/security-for-the-quantum-era-implementing-post-quantum-cryptography-in-android/)
+- AWS, [KMS key specs](https://docs.aws.amazon.com/kms/latest/developerguide/symm-asymm-choose-key-spec.html)
+- Google Cloud, [KMS algorithms](https://docs.cloud.google.com/kms/docs/algorithms)
+- Thales, [Luna HSM PQC](https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption)
+- Utimaco, [Quantum Protect](https://utimaco.com/products/firmware/quantum-protect)
