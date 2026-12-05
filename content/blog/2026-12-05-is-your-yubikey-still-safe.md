@@ -1,7 +1,7 @@
 ---
 slug: is-your-yubikey-still-safe
 title: "Is Your YubiKey Still Safe? Steelmanning the NSA Panic"
-date: '2026-12-05T10:00:00Z'
+date: '2026-12-05T08:00:00Z'
 draft: true
 description: "Your YubiKey is still one of the best defenses against phishing you can buy. It also relies on cryptography that is suddenly under a lot of scrutiny. I built the strongest case that YubiKeys are in trouble, tried to break it, and ended up with an audit list."
 tags:
