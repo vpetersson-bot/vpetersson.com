@@ -215,3 +215,5 @@ So don't ditch your YubiKey, or your TPM. Audit what you're using them for.
 - Google Cloud, [KMS algorithms](https://docs.cloud.google.com/kms/docs/algorithms)
 - Thales, [Luna HSM PQC](https://cpl.thalesgroup.com/blog/encryption/luna-hsm-pqc-quantum-safe-encryption)
 - Utimaco, [Quantum Protect](https://utimaco.com/products/firmware/quantum-protect)
+
+Thanks to [Chris Swan](https://chris.swanz.net/) and [David Pollak](https://blog.goodstuff.im/) for reviewing a draft of this post.
