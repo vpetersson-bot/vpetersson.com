@@ -11,7 +11,7 @@ tags:
 - post-quantum
 ---
 
-Your YubiKey is still one of the best defenses against credential phishing you can buy. It also relies on cryptography that is suddenly under a lot of scrutiny. Both of these things are true, and the gap between them is where the work is.
+Your YubiKey is still one of the best defenses against credential phishing you can buy. It also relies on cryptography that is suddenly under a lot of scrutiny. Both of these things are true at the same time, and that's what makes this week's news so awkward.
 
 ## What happened this week
 
@@ -27,9 +27,9 @@ So I did what I'd want a vendor to do. I built the strongest case I could that Y
 
 ## The steelman: your YubiKey is in trouble
 
-Here's the best version of the alarm case. Seven points, with the evidence kept separate from the inference.
+Here's the alarmist case at its strongest. I've tried to keep the evidence separate from the inference.
 
-**1. The advisory points at your curves by omission.** The inventory step singles out EdDSA and ECDH/ECDSA curves other than P-384 and P-521, alongside a few other algorithm families. RSA isn't among those examples. The advisory recommends RSA-3072 or P-384 as the baseline for roots when updating infrastructure, with a footnote acknowledging that RSA-2048 may be needed for legacy support. There's no comparable exception for P-256. See pages 1–2 of the [original advisory](https://www.aha.org/system/files/media/file/2026/12/national-security-agency-cybersecurity-advisory-immediate-actions-to-push-toward-post-quantum-december-2026.pdf).
+**1. The advisory points at your curves by omission.** The inventory step singles out EdDSA and ECDH/ECDSA curves other than P-384 and P-521, alongside a few other algorithm families. RSA isn't among those examples. The advisory recommends RSA-3072 or P-384 as the baseline for roots when updating infrastructure, with a footnote acknowledging that RSA-2048 may be needed for legacy support. There's no comparable exception for P-256. See pages 1 and 2 of the [original advisory](https://www.aha.org/system/files/media/file/2026/12/national-security-agency-cybersecurity-advisory-immediate-actions-to-push-toward-post-quantum-december-2026.pdf).
 
 **2. The browser vendors are acting like it's real.** [Chrome intends to stop trusting P-256 CA keys](https://blog.google/security/keeping-https-connections-safe-in-chrome/) on March 15, 2027. That applies to root and intermediate CA keys, not P-256 across the board, although Google also recommends moving server keys off the curve. [Mozilla's cryptographers](https://blog.mozilla.org/en/mozilla/post-quantum-transition/) say they haven't been told what the discovery is, but understand that there has been a substantial classical cryptanalytic advance. They describe a possible "immediate but narrow threat" to high-value targets. Browser vendors don't set migration deadlines like this lightly.
 
@@ -43,11 +43,11 @@ Here's the best version of the alarm case. Seven points, with the evidence kept 
 
 **7. Attestation is classical too.** Existing YubiKey attestation relies on classical cryptography. If the attestation signing keys or their trust chains become forgeable, software could pose as an approved hardware authenticator during registration. That would weaken enterprise policies that rely on attestation to enforce hardware-only enrollment. It wouldn't automatically compromise every existing credential. Yubico's [next-generation beta](https://www.yubico.com/pqc-beta-program/) includes an updated attestation design that's meant to evolve with the emerging FIDO standards.
 
-Put it all together: the curves are suspect, existing devices can't change, the ecosystem limits your choice of algorithm, and the replacement hardware is in beta. That's a real argument. I wouldn't wave it away.
+Put it all together: the curves are suspect, existing devices can't change, the ecosystem limits your choice of algorithm, and the replacement hardware is in beta. That's a serious argument, and I don't think it should be dismissed.
 
 ## Where the steelman breaks
 
-The alarm case is strong on circumstantial evidence. It's a lot weaker on what we actually know about the attack and what it means in practice.
+The alarmist case is strong on circumstantial evidence. It's a lot weaker on what we actually know about the attack and what it means in practice.
 
 **Nothing is published, and the continuity reading is credible.** The advisory doesn't explicitly name P-256. The NSA's guidance for National Security Systems already moved toward stronger classical algorithms back in 2015. The new inventory list is also broader than a warning about 256-bit curves. It includes all of EdDSA, even though Ed448 exists, and exempts P-521 from one inventory example even though P-521 isn't in the advisory's CNSA 1.0 appendix. [The alternative reading](https://postquantum.com/security-pqc/nsa-post-quantum-advisory/) is that this is simply an accelerated version of an existing migration plan. That doesn't explain away the browser vendors' response, but it's a good reason not to read the inventory list as a disclosure of what's broken.
 
@@ -55,11 +55,11 @@ The alarm case is strong on circumstantial evidence. It's a lot weaker on what w
 
 **The public key matters, but it isn't a security boundary.** WebAuthn doesn't usually publish credential public keys the way SSH and OpenPGP often do. TLS protects the traffic in transit, and most relying parties don't publish their credential databases. That narrows some attack paths, but it's no guarantee of secrecy. We also can't assume the undisclosed attack needs an expensive computation per key. A reusable precomputation or a multi-target attack would change the economics considerably.
 
-**"Narrow" is doing a lot of work.** Mozilla's assessment is about well-resourced state actors and high-value targets. If that's you, start assessing your exposure now. For most people, credential phishing, session theft and account recovery abuse are still the more immediate risks. FIDO2 gives you excellent phishing resistance, but it can't generally stop someone from stealing an already authenticated session or bypassing it through a weak recovery process. Giving up hardware-backed FIDO today would mean throwing away a proven defense because of a risk nobody has quantified.
+**"Narrow" is carrying a lot of weight.** Mozilla's assessment is about well-resourced state actors and high-value targets. If that's you, start assessing your exposure now. For most people, credential phishing, session theft and account recovery abuse are still the more immediate risks. FIDO2 gives you excellent phishing resistance, but it can't generally stop someone from stealing an already authenticated session or bypassing it through a weak recovery process. Giving up hardware-backed FIDO today would mean throwing away a proven defense because of a risk nobody has quantified.
 
 **The hardware isn't known to be broken.** Breaking a public-key algorithm is not the same thing as extracting a private key from a secure element. The hardware still enforces PIN and touch policies and still stops ordinary key export. But if an attacker can derive an equivalent private key mathematically, those physical protections won't stop forgery. Symmetric functions like OTP and HMAC have no known direct exposure to the suspected elliptic-curve weakness.
 
-So the steelman survives, but in a specific shape. It's not "YubiKeys are broken." It's this: **long-lived credentials that depend on suspect 256-bit curves deserve a fresh risk assessment, especially where the public keys are easy to get hold of or the consequences of compromise are severe.**
+So the steelman survives, but in a much narrower form. Rather than "YubiKeys are broken," it boils down to this: **long-lived credentials that depend on suspect 256-bit curves deserve a fresh risk assessment, especially where the public keys are easy to get hold of or the consequences of compromise are severe.**
 
 ## The audit, function by function
 
@@ -78,7 +78,7 @@ A YubiKey is really several products in one shell, and they don't share a risk p
 
 Algorithm support comes from Yubico's manuals for [FIDO](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-fido.html), [PIV](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-piv.html) and [OpenPGP](https://docs.yubico.com/hardware/yubikey/yk-tech-manual/yk5-apps-openpgp.html). OpenPGP ECC support starts with firmware 5.2.3. PIV supports RSA-3072 and RSA-4096 from firmware 5.7.
 
-There are four things the table can't capture.
+A few things didn't fit in the table.
 
 **Encryption has a harvest-now problem.** Moving to P-384 or RSA-4096 may reduce your exposure to the suspected classical attack, but neither is post-quantum. Long-lived confidential data ultimately needs a proper PQC or hybrid encryption scheme. Re-encrypting protects the copies you still control. It can't protect ciphertext someone else has already captured. Keep the old decryption keys somewhere safe until your historical data and backups have been migrated or have aged out of retention.
 
@@ -146,7 +146,7 @@ A few caveats. PIV key metadata for individual slots depends on your firmware an
 
 ## What we still don't know
 
-This verdict has an expiry date. Five open questions will decide when.
+This advice will age. These five open questions will decide how quickly:
 
 - **What the attack costs.** Every estimate of the cost so far is speculation, and operation counts alone don't tell you whether it's feasible.
 - **Whether it's generic or curve-specific.** A general enough improvement in elliptic-curve discrete logarithms could hit P-256, Curve25519 and secp256k1. A curve-specific result might only hit some of them. Reviewing Ed25519 is prudent, not proof that it's broken.
