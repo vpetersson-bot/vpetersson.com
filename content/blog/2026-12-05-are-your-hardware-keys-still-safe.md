@@ -2,7 +2,7 @@
 slug: are-your-hardware-keys-still-safe
 title: "Are Your Hardware Keys Still Safe? Steelmanning the NSA Panic"
 date: '2026-12-05T08:00:00Z'
-draft: true
+draft: false
 description: "YubiKeys, TPMs, phone secure elements and HSMs all lean on cryptography that is suddenly under a lot of scrutiny. I built the strongest case that hardware keys are in trouble, tried to break it, and ended up with an audit list."
 tags:
 - security
