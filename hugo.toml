@@ -1,6 +1,6 @@
 baseURL = "https://vpetersson.com"
 languageCode = "en"
-title = "Viktor's Tech Musings & Security Paranoia"
+title = "Viktor Petersson: Founder, Security Nerd & Podcast Host"
 enableRobotsTXT = true
 enableGitInfo = false
 timeout = "60s"
