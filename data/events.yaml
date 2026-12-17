@@ -5,6 +5,15 @@
 # known, "YYYY-MM" when only the month is. Quote it so Hugo keeps it a string —
 # the about page sorts on it lexicographically. Entries without a `date` sort
 # after the dated ones in their year, in file order.
+- year: 2027
+  events:
+    - type: talk
+      event: FOSDEM '27
+      location: Brussels, Belgium
+      date: "2027-01-30"
+      upcoming: true
+      title: "A CVSS 10 That Can Wait: CVE Triage With SBOMs and Threat Models in CycloneDX 2.0"
+
 - year: 2026
   events:
     - type: press
