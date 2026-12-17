@@ -18,4 +18,4 @@ My talk will be on the topic of email migration and what we’ve learned over th
 
 The event also happens to have great timing, since we are just about to release YippieMove’s API, and we’d love talk with the bright people at gSocial about it.
 
-The schedule for the event is available [here](http://gsocialconference.com/#57e/custom_plain), and you can register [here](https://events.r20.constantcontact.com/register/eventReg?oeidk=a07e6ckv9sj2f25a775&oseq=).
+The [schedule for the event](http://gsocialconference.com/#57e/custom_plain) is available, and you can [register online](https://events.r20.constantcontact.com/register/eventReg?oeidk=a07e6ckv9sj2f25a775&oseq=).

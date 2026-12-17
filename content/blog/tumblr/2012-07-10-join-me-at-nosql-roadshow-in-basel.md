@@ -18,4 +18,4 @@ At the event, I will be giving a presentation about MongoDB titled “[MongoDB�
 
 As the title implies, it is a talk about MongoDB’s Replica Sets. I will demonstrate how easy it is to setup, and also talk about lessons I’ve learned using MongoDB.
 
-Register for the event [here](https://secure.trifork.com/nosql-basel-2012/registration/).
+[Register for the event](https://secure.trifork.com/nosql-basel-2012/registration/).

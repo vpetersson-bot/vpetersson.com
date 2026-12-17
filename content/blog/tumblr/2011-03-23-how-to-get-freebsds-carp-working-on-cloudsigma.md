@@ -13,7 +13,7 @@ aliases:
 
 For a few months now, we’ve been working on migrating our physical architecture for YippieMove over to CloudSigma. We got everything up and running swiftly, with the exception of one thing: CARP.
 
-As it turns out FreeBSD’s CARP implementation doesn’t really work very well in a virtual environment. (For those curious about the details, please see [this](http://lists.freebsd.org/pipermail/freebsd-net/2011-March/028332.html) mailing list post.)
+As it turns out FreeBSD’s CARP implementation doesn’t really work very well in a virtual environment. (For those curious about the details, please see [this mailing list post](http://lists.freebsd.org/pipermail/freebsd-net/2011-March/028332.html).)
 
 In order to get up and running with CARP on CloudSigma, you need to do the following:
 

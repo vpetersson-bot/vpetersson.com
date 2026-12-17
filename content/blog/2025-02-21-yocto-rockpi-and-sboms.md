@@ -50,7 +50,7 @@ Before we dive in, here are some key terms in Yocto that you probably want to un
 
 Before we build, you will need a pretty beefy server to build this image (or a lot of time). I'm using my [home server](/2024/05/04/home-server-journey/), and I think it took about an hour or two to build the initial version. Subsequent builds will be a lot faster due to cache.
 
-I've used an Ubuntu 24.04 VM to build my disk images, and you can find the base dependencies you need to install [here](https://docs.yoctoproject.org/ref-manual/system-requirements.html).
+I've used an Ubuntu 24.04 VM to build my disk images, and you can find [the base dependencies you need to install](https://docs.yoctoproject.org/ref-manual/system-requirements.html) in the Yocto documentation.
 
 ### Let's get our hands dirty
 

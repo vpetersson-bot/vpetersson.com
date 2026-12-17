@@ -59,11 +59,11 @@ With this done, you should now have your own Pwnagotchi up and running and start
 
 Please note that you should leave your device up and running for at least 30 minutes during the first boot for it to get properly configured, as it needs to do a fair bit of processing.
 
-You can see the progress of the Pwnagotchi on the screen. Once it has captured some handshakes, you need to copy the files from the Raspberry Pi for processing, as the Raspberry Pi is nowhere near powerful enough for this. This is why we need our second MicroUSB cable. There are instructions [here](https://pwnagotchi.ai/configuration/#connect-to-your-pwnagotchi) on how to do this.
+You can see the progress of the Pwnagotchi on the screen. Once it has captured some handshakes, you need to copy the files from the Raspberry Pi for processing, as the Raspberry Pi is nowhere near powerful enough for this. This is why we need our second MicroUSB cable. There are [instructions on how to do this](https://pwnagotchi.ai/configuration/#connect-to-your-pwnagotchi).
 
 With a data connection to your Pwnagotchi established, you should be able to see the `.pcap` files under `/root/handshakes/`. Copy these files to your computer (ideally one with a powerful GPU).
 
-We now need to first convert the `.pcap` file(s) to a `.hccapx` file(s), as well as downloading the dictionary we want to use to crack the WPA/WPA2 key. You can find details on how to do that [here](https://hashcat.net/wiki/doku.php?id=cracking_wpawpa2).
+We now need to first convert the `.pcap` file(s) to a `.hccapx` file(s), as well as downloading the dictionary we want to use to crack the WPA/WPA2 key. You can find [details on how to do that](https://hashcat.net/wiki/doku.php?id=cracking_wpawpa2) in the Hashcat wiki.
 
 (`hashcat` is available from [Homebrew](https://brew.sh/) on macOS.)
 
@@ -76,6 +76,6 @@ $ hashcat -m 2500 foobar.hccapx rockyou.txt
 
 Depending on your hardware, this will take 30 minutes to hours. At the end of the result, if you're lucky (or unlucky), you will see your WiFi passphrase listed.
 
-While we've only covered how to capture WPA/WPA2 handshakes in this article, Pwnagotchi is capable of even more. You can read more about that [here](https://pwnagotchi.ai/usage/).
+While we've only covered how to capture WPA/WPA2 handshakes in this article, Pwnagotchi is capable of even more. You can read more about that in the [Pwnagotchi usage guide](https://pwnagotchi.ai/usage/).
 
 Happy hacking!

@@ -17,11 +17,11 @@
         Join Viktor, a proud nerd and seasoned entrepreneur, whose academic journey at Santa Clara University in Silicon Valley sparked a career marked by innovation and foresight. From his college days, Viktor embarked on an entrepreneurial path, beginning with YippieMove, a groundbreaking email migration service, and continuing with a series of bootstrapped ventures.
       </p>
       <div class="mb-6">
-        <h4 class="mb-2">Links</h4>
+        <h2 class="mb-2">Links</h2>
         <div>{{ partial "podcast-links.html" . }}</div>
       </div>
       <div class="mb-6">
-        <h4 class="mb-2">Follow Me</h4>
+        <h2 class="mb-2">Follow Me</h2>
         <div>{{ partial "social-links.html" (dict) }}</div>
       </div>
     </div>
@@ -33,7 +33,7 @@
       <div>
         <div class="mb-6 flex gap-[35px]">
           <div>
-            <h4 class="mb-2">Follow Me</h4>
+            <h2 class="mb-2">Follow Me</h2>
             <div>{{ partial "social-links.html" (dict "vertical" true) }}</div>
           </div>
           <p class="text-sm md:text-lg mb-6 flex-1 items-center">
@@ -45,17 +45,42 @@
     <div class="flex-1">
       <div class="mb-5 relative">
         {{ if and .Params.youtube (ne .Params.youtube "") }}
+          {{/* Click-to-load facade: the YouTube player is ~1 MB of script and
+               sets third-party cookies, so it only loads once the visitor asks
+               for it (js/youtube-facade.ts). Without JS the link opens YouTube. */}}
           <div class="video-container">
-            <iframe
-              width="100%"
-              height="400"
-              src="https://www.youtube.com/embed/{{ $youtube_id }}"
-              title="{{ .Title }} (video)"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy">
-            </iframe>
+            <a class="yt-facade" href="{{ .Params.youtube }}" data-youtube-id="{{ $youtube_id }}" data-title="{{ .Title }} (video)" aria-label="Play video: {{ .Title }}">
+              {{- /* Self-host the thumbnail: it is the page's LCP element, and a
+                   same-origin WebP arrives well before one from YouTube's CDN.
+                   Falls back to YouTube's copy if the build can't fetch it. */ -}}
+              {{ $thumbRemote := printf "https://i.ytimg.com/vi_webp/%s/maxresdefault.webp" $youtube_id }}
+              {{ $thumb := "" }}
+              {{ with try (resources.GetRemote (printf "https://img.youtube.com/vi/%s/maxresdefault.jpg" $youtube_id)) }}
+                {{ with .Err }}
+                  {{ warnf "podcast thumbnail %s: %s" $youtube_id . }}
+                {{ else with .Value }}
+                  {{ $thumb = . }}
+                {{ end }}
+              {{ end }}
+              {{ if $thumb }}
+                {{ $t480 := $thumb.Resize "480x webp q75" }}
+                {{ $t800 := $thumb.Resize "800x webp q75" }}
+                {{ $t1280 := $thumb.Resize "1280x webp q75" }}
+              <img
+                src="{{ $t800.RelPermalink }}"
+                srcset="{{ $t480.RelPermalink }} 480w, {{ $t800.RelPermalink }} 800w, {{ $t1280.RelPermalink }} 1280w"
+                sizes="(min-width: 1024px) 700px, 100vw"
+                alt=""
+                width="{{ $t800.Width }}"
+                height="{{ $t800.Height }}"
+                fetchpriority="high">
+              {{ else }}
+              <img src="{{ $thumbRemote }}" alt="" width="1280" height="720" fetchpriority="high">
+              {{ end }}
+              <span class="yt-facade-play" aria-hidden="true">
+                <svg width="68" height="48" viewBox="0 0 68 48"><path d="M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55C3.97 2.33 2.27 4.81 1.48 7.74.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z" fill="#f00"/><path d="M45 24 27 14v20" fill="#fff"/></svg>
+              </span>
+            </a>
           </div>
         {{ else }}
           {{ $image := .Params.image | default "/assets/images/site/podcast-cover.webp" }}
@@ -147,12 +172,40 @@
     border-radius: 1rem;
   }
 
-  .video-container iframe {
+  .video-container iframe,
+  .video-container .yt-facade {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
+    border: 0;
+  }
+
+  .yt-facade {
+    display: block;
+    background: #000;
+    cursor: pointer;
+  }
+
+  .yt-facade img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .yt-facade-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.85;
+    transition: opacity 0.2s ease;
+  }
+
+  .yt-facade:hover .yt-facade-play,
+  .yt-facade:focus-visible .yt-facade-play {
+    opacity: 1;
   }
 
   .transcript {
@@ -230,4 +283,9 @@
     }
   }
 </style>
+{{ $ytFacade := resources.Get "js/youtube-facade.ts" | js.Build (dict "targetPath" "js/youtube-facade.js" "minify" hugo.IsProduction) }}
+{{ if hugo.IsProduction }}
+  {{ $ytFacade = $ytFacade | fingerprint }}
+{{ end }}
+<script src="{{ $ytFacade.RelPermalink }}" defer></script>
 {{ end }}

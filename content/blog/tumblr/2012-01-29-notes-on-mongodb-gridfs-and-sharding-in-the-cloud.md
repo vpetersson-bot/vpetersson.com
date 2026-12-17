@@ -35,7 +35,7 @@ The setup we ended up then with was as follows:
 
 Setting up a Replica Set with MongoDB is very straight forward. It is recommended that you use three servers for a replica set. Two of which should be more or less dedicated to MongoDB, while the third is the arbiter, and can run on another server that isn’t necessarily dedicated to MongoDB. The arbiter isn’t resource intense, and is only used to keep track of the other two servers and vote for which one should be the primary.
 
-The process of setting up a replica set is simple and the instructions can be found [here](http://www.mongodb.org/display/DOCS/Replica+Set+Configuration). The only thing you might want to do differently from that guide is to instead of adding two nodes, add one node and one arbiter (using the command ‘rs.addArb(“node:port)’).
+The process of setting up a replica set is simple and the [instructions can be found in the MongoDB docs](http://www.mongodb.org/display/DOCS/Replica+Set+Configuration). The only thing you might want to do differently from that guide is to instead of adding two nodes, add one node and one arbiter (using the command ‘rs.addArb(“node:port)’).
 
 We also found it handy to set priorities for the two replica nodes. We can do this by simply bumping the node we prefer to be the primary to ’2′ using the following commands:
 
@@ -43,7 +43,7 @@ We also found it handy to set priorities for the two replica nodes. We can do th
     cfg.members\[0\].priority = 2
     rs.reconfig(cfg)
 
-Please note that cfg.member\[N\] is the list item from the top (the first one being 0). It’s **not** the id. More information is available [here](http://www.mongodb.org/display/DOCS/Reconfiguring+when+Members+are+Up).
+Please note that cfg.member\[N\] is the list item from the top (the first one being 0). It’s **not** the id. More information is available in [the MongoDB docs on reconfiguring members](http://www.mongodb.org/display/DOCS/Reconfiguring+when+Members+are+Up).
 
 In case you need to take down the primary server for maintenance, you should use the StepDown-command. This will gracefully force the primary server to step down. To do this, log into the server and issue the following command:
 

@@ -16,6 +16,6 @@ The event is all about Raspberry Pi, and I’m really excited to be part of the 
 
 My presentation will be about Screenly and how we built the most popular digital signage solution for the Raspberry Pi thanks to the awesome Raspberry Pi community.
 
-You can read more about the event [here](http://www.piandmore.de/) (German). The event is free to attend, and you can sign up [here](https://piandmore3.eventbrite.de/).
+You can read more about [the event](http://www.piandmore.de/) (German). The event is free to attend, and you can [sign up on Eventbrite](https://piandmore3.eventbrite.de/).
 
 See you there!

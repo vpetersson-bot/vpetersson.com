@@ -35,4 +35,4 @@ Join the Community:
 
 Email Service Checker is open source and community-driven. We invite you to contribute to the project on GitHub and help us improve the service for everyone. Together, we can create a more efficient and effective tool for sales prospecting.
 
-Check out the GitHub repository [here](https://github.com/Viktopia/email-service-checker).
+Check out the [GitHub repository](https://github.com/Viktopia/email-service-checker).

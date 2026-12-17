@@ -35,4 +35,4 @@ So how do you get your Spotify to become more intelligent with Lastify?
 
 That’s it. You no longer need to listen to the same playlists over and over. The playlist will automatically update every other day to reflect your latest recommendations from Last.FM.
 
-If you’re curious on how the playlist will look like, my playlist looks like [this](http://open.spotify.com/user/q42/playlist/1PGgunHKQCwTsiUYLtKtpD).
+If you’re curious on how the playlist will look like, [my playlist looks like this](http://open.spotify.com/user/q42/playlist/1PGgunHKQCwTsiUYLtKtpD).

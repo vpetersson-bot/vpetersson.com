@@ -99,7 +99,7 @@ So what’s the moral of the story here?
 
 ## Update
 
-[@karl_grz](https://twitter.com/@karl_grz) correctly pointed out that it is possible to override this behavior by adding `--iptables=false` to to the Docker daemon. This is also described [here](http://docs.docker.com/articles/networking/#communication-between-containers). It still beats me why this isn’t the default configuration.
+[@karl_grz](https://twitter.com/@karl_grz) correctly pointed out that it is possible to override this behavior by adding `--iptables=false` to to the Docker daemon. This is also described in the [Docker networking documentation](http://docs.docker.com/articles/networking/#communication-between-containers). It still beats me why this isn’t the default configuration.
 
 On Ubuntu, you can edit `/etc/default/docker` and uncomment the DOCKER_OPTS line:
 

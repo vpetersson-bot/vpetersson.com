@@ -30,7 +30,7 @@ Yet, before we start, there are a few pre-requisites for this to work:
 - Your old blog will still be online (the redirect and images will still be served from here)
 - You use Nginx as your web server (but this can probably be changed pretty easily by adjusting the rewrite rules in the script).
 - You already have Tumblr up and running with your subdomain/domain.
-- You need a Tumblr API key. You can sign up for this [here](https://api.tumblr.com/console).
+- You need a Tumblr API key. You can [sign up for this in the Tumblr API console](https://api.tumblr.com/console).
 
 The backbone of my migration was two WordPress plugins, so let’s get started by installing them:
 
@@ -62,7 +62,7 @@ It should look something like:
 
 Next, let’s do put work some Python magic. Thanks to [pytumblr](https://github.com/tumblr/pytumblr), this part is a breeze.
 
-Start by fetching [this](https://gist.github.com/vpetersson/83da37e80702078e7775) file.
+Start by fetching [this file](https://gist.github.com/vpetersson/83da37e80702078e7775).
 
 You need to update the following:
 

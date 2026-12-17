@@ -28,6 +28,6 @@ Now you can SSH into ‘foobar’ by simply typing:
 
 And voila, you no longer need to remember all arbitrary ports, IPs and hostnames. All you need to remember is your bookmark.
 
-For more information on what you can do with ~/.ssh/config, please see [this](http://www.openbsd.org/cgi-bin/man.cgi?query=ssh_config) page.
+For more information on what you can do with ~/.ssh/config, please see [the ssh_config man page](http://www.openbsd.org/cgi-bin/man.cgi?query=ssh_config).
 
 Please note that this works on pretty much any platform except for Windows. But then again, if you’re this savvy, you probably know better than to run Windows in the first place =).

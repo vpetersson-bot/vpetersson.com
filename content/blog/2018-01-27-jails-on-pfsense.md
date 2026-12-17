@@ -98,6 +98,6 @@ $ ezjail console labjail.local
 
 ## Summary
 
-You should now have your jail(s) up and running. They will however not auto-start when you reboot your pfSense server. You can read more about how to use and configure ezjail [here](https://erdgeist.org/arts/software/ezjail/).
+You should now have your jail(s) up and running. They will however not auto-start when you reboot your pfSense server. You can read more about [how to use and configure ezjail](https://erdgeist.org/arts/software/ezjail/).
 
 Happy hacking!

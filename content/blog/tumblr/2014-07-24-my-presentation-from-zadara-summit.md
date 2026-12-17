@@ -11,4 +11,4 @@ aliases:
 
 Last month I spoke at [Zadara Summit](http://zadarasummit2014.conference-websites.co.uk/). I did however, I did forget to post the speaker deck here, so here we go.
 
-My presentation deck is available [here](https://speakerdeck.com/vpetersson/cloudsigma-zadara-summit).
+My [presentation deck](https://speakerdeck.com/vpetersson/cloudsigma-zadara-summit) is available on Speaker Deck.

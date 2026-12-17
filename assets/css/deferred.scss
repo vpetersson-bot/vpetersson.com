@@ -1,6 +1,7 @@
-// deferred.scss — Below-fold and page-specific styles (loaded async)
-// These styles don't affect above-fold layout, so they can be deferred
-// to unblock rendering and improve LCP.
+// deferred.scss — page-specific styles. Despite the name this is bundled
+// into the render-blocking stylesheet (see partials/head.html): several of
+// these rules style content that is visible at load, and loading them late
+// caused layout shift.
 
 @import 'variables';
 @import 'mixins';

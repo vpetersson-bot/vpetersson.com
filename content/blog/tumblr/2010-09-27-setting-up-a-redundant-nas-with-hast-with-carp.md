@@ -30,7 +30,7 @@ Here are the steps:
 
 ### Recompile the kernel
 
-I’m going to run trough this process real quick. You can find more details in the official documentation [here](http://www.freebsd.org/doc/handbook/kernelconfig-building.html).
+I’m going to run trough this process real quick. You can find more details in [the official documentation](http://www.freebsd.org/doc/handbook/kernelconfig-building.html).
 
 **Install CSVup**
 
@@ -39,7 +39,7 @@ make install
 
 Edit the CSVup config-file (/usr/share/examples/cvsup/stable-supfile)
 
-- Add a mirror close to the servers from [here](http://www.freebsd.org/doc/en/books/handbook/cvsup.html).
+- Add a mirror close to the servers from [the list of CVSup mirrors](http://www.freebsd.org/doc/en/books/handbook/cvsup.html).
 - Change “*default release=cvs tag=” to your version of FreeBSD (eg. RELENG\_8\_1).
 
 Update/retrieve the source:
@@ -172,7 +172,7 @@ Open /etc/devd.conf and add the following on both nodes:
     	action "/usr/local/sbin/carp-hast-switch slave";
     };
 
-When the link goes up or down, we call on the script carp-hast-switch. You can find the script [here](https://vpetersson.com/upload/carp-hast-switch). The only thing you should need to modify is the ‘resources’-line.
+When the link goes up or down, we call on the script carp-hast-switch. You can [download the script](https://vpetersson.com/upload/carp-hast-switch). The only thing you should need to modify is the ‘resources’-line.
 
 Here are the commands for fetching the file, if you’re lazy:
 

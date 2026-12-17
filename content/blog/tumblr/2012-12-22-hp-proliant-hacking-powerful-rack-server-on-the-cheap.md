@@ -13,7 +13,7 @@ Rack-servers make your life easier. They allow you to stack a bunch of servers i
 
 Enter [HP ProLiant DL-120](http://h10010.www1.hp.com/wwpc/us/en/sm/WF06b/15351-15351-3328412-241644-3328421-5075933-5173493-5173494.html?dnr=1). It might not look too impressive, but for the price-point (I paid ~$800 each), it’s not bad 1U server. However, we haven’t started with beefing it up.
 
-Photos of the setup can be found [here](https://plus.google.com/photos/102112347693505491575/albums/5824880631135958625?authkey=CNeWsJ6r67PABQ).
+[Photos of the setup](https://plus.google.com/photos/102112347693505491575/albums/5824880631135958625?authkey=CNeWsJ6r67PABQ) can be found on Google+.
 
 ### The extras.
 

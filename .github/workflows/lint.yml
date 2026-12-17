@@ -85,6 +85,9 @@ jobs:
         run: bun install
 
       - name: Build site
+        env:
+          # Project star counts are fetched at build time (partials/github-star-count.html).
+          HUGO_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: hugo --minify
 
       - name: Install xq

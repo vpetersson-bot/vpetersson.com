@@ -44,6 +44,6 @@ This article assumes that you’ve set up Monit in accordance with the previous 
 
 [Download](https://vpetersson.com/upload/monit/diskusage.conf)
 
-Please note that the above script monitors ‘/dev/md3.’ You can replace this with the path to the file system you want to monitor, such as /dev/sda1 or /dev/hda1. You can also configure Monit to take actions based on certain criterions, but I left that part out as I didn’t find any need for it. You can read more about that [here](http://mmonit.com/monit/documentation/monit.html). If you want to monitor more file systems, simply repeat the above config with a different ‘path.’
+Please note that the above script monitors ‘/dev/md3.’ You can replace this with the path to the file system you want to monitor, such as /dev/sda1 or /dev/hda1. You can also configure Monit to take actions based on certain criterions, but I left that part out as I didn’t find any need for it. You can read more about that in the [Monit documentation](http://mmonit.com/monit/documentation/monit.html). If you want to monitor more file systems, simply repeat the above config with a different ‘path.’
 
 Once you’ve added you new configs, you need to restart Monit (/etc/init.d/monit restart).
