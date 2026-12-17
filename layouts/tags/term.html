@@ -1,13 +1,15 @@
 {{ define "main" }}
-<div class="page-header">
-  <h1 class="uppercase text-[48px] md:text-[91px] lg:text-[140px] xl:text-[186px] text-white text-center max-w-5xl mx-auto leading-none">
-    {{ .Title }}
-  </h1>
+{{/* Same header as the tags index and blog. Tag names are long single words
+     ("Collaboration", "Google Compute Engine"), so the title uses the shared
+     clamp()-sized .page-header-title rather than fixed sizes that ran off
+     the right edge on desktop. */}}
+<div class="page-header page-header-blog">
+  <h1 class="page-header-title">{{ .Title }}</h1>
 </div>
 
 <div class="bg-primaryBG px-6 lg:px-36 py-[60px] lg:py-[100px]">
   <div class="w-full xl:max-w-[1110px] m-auto">
-    <h2 class="text-[24px] sm:text-[32px] lg:text-[40px] text-white">Latest Articles tagged with "{{ .Title }}"</h2>
+    <h2 class="text-[24px] sm:text-[32px] lg:text-[40px] text-white">Latest Articles tagged with “{{ .Title }}”</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 mt-8">
       {{ range .Pages }}
         <a
