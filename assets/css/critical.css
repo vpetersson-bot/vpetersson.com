@@ -20,6 +20,37 @@
   src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
 }
 
+/* Metric-matched fallbacks: Arial (Liberation Sans on Linux) scaled to the
+   web fonts' width and line metrics, so text keeps its size when the web
+   font swaps in and the page doesn't shift (CLS). Numbers come from the
+   fonts' hhea metrics and advance widths. */
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  font-weight: 100 600;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 108.51%;
+  ascent-override: 90.68%;
+  descent-override: 26.91%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  font-weight: 700 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 101.58%;
+  ascent-override: 96.87%;
+  descent-override: 28.75%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 106.93%;
+  ascent-override: 90.60%;
+  descent-override: 22.56%;
+  line-gap-override: 0%;
+}
+
 /* Design tokens */
 :root {
   --color-primary: #5D5FEF;
@@ -30,8 +61,8 @@
   --color-gray-300: #D6D6D6;
   --color-gray-200: rgba(255, 255, 255, 0.2);
   --color-gray-100: rgba(255, 255, 255, 0.1);
-  --font-family-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-family-body: 'Inter', system-ui, sans-serif;
+  --font-family-display: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
+  --font-family-body: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   --font-weight-display: 700;
   --font-size-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
   --font-size-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
@@ -62,18 +93,18 @@
 html { scroll-behavior: smooth; }
 body {
   color: #D6D6D6;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   min-width: 320px;
   overflow-x: hidden;
   margin: 0;
 }
 h1, h2, h3, h4, h5, h6 {
   color: #FFF;
-  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, sans-serif;
   font-weight: var(--font-weight-display);
 }
 p {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Inter', 'Inter Fallback', system-ui, sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
 }

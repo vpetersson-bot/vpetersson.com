@@ -38,6 +38,7 @@ Hugo handles the entire build pipeline — no separate build step needed:
 - **TypeScript**: `assets/js/*.ts` → compiled via `js.Build` (esbuild)
 - **Concatenation**: Sass + Tailwind + native.css → single bundled CSS file
 - **Production**: minified + fingerprinted assets
+- **CSS loading**: `critical.css` is inlined; `main.scss`, Tailwind, `deferred.scss` and `native.css` are concatenated (in that order) into one render-blocking stylesheet. Don't split any of it back out to load async: styles that land after first paint re-lay out the page and fail Core Web Vitals CLS. Fonts use metric-matched `* Fallback` faces in `critical.css`/`_design-tokens.scss` for the same reason; re-derive those numbers if a font changes.
 
 ## Content Structure
 
