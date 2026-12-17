@@ -79,7 +79,7 @@
     <!-- Action & Meta -->
     <div class="content-actions">
       <a href="{{ $content.RelPermalink }}" class="content-cta">
-        {{ if eq $type "podcast" }}Listen{{ else }}Read More{{ end }}
+        {{ if eq $type "podcast" }}Listen{{ else }}Read More{{ end }}<span class="sr-only">: {{ $content.Title }}</span>
       </a>
 
       <div class="content-meta-bottom">

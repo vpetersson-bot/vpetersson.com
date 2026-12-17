@@ -31,7 +31,7 @@
       <div>
         {{ $portraitImg := resources.Get site.Data.main.header_image }}
         {{ $portrait400 := $portraitImg.Resize "400x webp" }}
-        <img src="{{ $portrait400.RelPermalink }}" alt="Viktor Petersson" class="about-portrait" width="{{ $portrait400.Width }}" height="{{ $portrait400.Height }}" loading="lazy">
+        <img src="{{ $portrait400.RelPermalink }}" alt="Viktor Petersson" class="about-portrait" width="{{ $portrait400.Width }}" height="{{ $portrait400.Height }}" fetchpriority="high">
       </div>
       <div>
         <h2 class="about-name">Viktor Petersson</h2>

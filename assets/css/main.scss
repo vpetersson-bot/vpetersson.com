@@ -202,3 +202,27 @@ a.button {
 @import 'speaking';
 @import 'header-search';
 @import 'blog';
+
+/* Podcast call-to-action at the end of a blog post. Its headings are h2/h3
+   for a valid outline (they used to be h4/h5); keep the size they had. */
+.blog-post .post-cta {
+  h2 {
+    font-size: 1.25rem;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+
+    @media (min-width: $breakpoint-md) {
+      font-size: 1.5rem;
+    }
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+
+    @media (min-width: $breakpoint-md) {
+      font-size: 1.25rem;
+    }
+  }
+}

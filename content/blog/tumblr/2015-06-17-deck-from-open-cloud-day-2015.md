@@ -16,4 +16,4 @@ Yesterday I had the pleaseure to speak at [Open Cloud Day](http://www.ch-open.ch
 
 The linup for the event was good and I’m happy to contribute to the thriving open source and tech community in Switzerland. It was also great to hang out with the fine folks over at [ICCLAB](http://www.s-i.ch/) and [ZHAW](http://www.unibe.ch/).
 
-**Update:** The recording of the talk is available [here](https://www.youtube.com/watch?v=pHdc3f98Kxs&index=11&list=PLofS3lNZckseu0v_CP4XjgDUQxRKfF6gA)
+**Update:** The [recording of the talk](https://www.youtube.com/watch?v=pHdc3f98Kxs&index=11&list=PLofS3lNZckseu0v_CP4XjgDUQxRKfF6gA) is available on YouTube

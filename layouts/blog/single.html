@@ -15,11 +15,11 @@
     <article class="leading-[26px]">
       {{ .Content }}
 
-      <div class="mt-12 mb-8 p-8 bg-primaryBG border border-white-alpha-20 rounded-xl">
-        <h4 class="text-2xl font-semibold mb-4 text-white">Enjoyed this post? Check out my podcast!</h4>
+      <div class="post-cta mt-12 mb-8 p-8 bg-primaryBG border border-white-alpha-20 rounded-xl">
+        <h2 class="text-2xl font-semibold mb-4 text-white">Enjoyed this post? Check out my podcast!</h2>
         <p class="mb-6 text-primaryText">If you found this interesting, you might enjoy <a href="/podcast" class="text-btnPrimaryUi hover:underline" onclick="trackEvent('Blog CTA', 'Click', 'Podcast Link', '{{ .Title }}')">"Nerding Out with Viktor"</a> - my podcast where I dive deep into tech, entrepreneurship, and security with industry experts.</p>
         <div>
-          <h5 class="font-medium mb-4 text-white">Listen on:</h5>
+          <h3 class="font-medium mb-4 text-white">Listen on:</h3>
           {{ partial "podcast-links.html" (dict "source" .Title) }}
         </div>
       </div>

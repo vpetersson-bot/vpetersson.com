@@ -13,4 +13,4 @@ aliases:
 
 I’ve already posted about the fact that we’ve released a massive update to [YippieMove](http://www.yippiemove.com). Today the legendary Silicon Valley-blog TechCrunch covered this in form of an interview with me.
 
-You can read the full interview [here](http://techcrunch.com/2012/02/07/yippiemove-wants-to-become-the-twilio-of-email-migration/).
+You can read [the full interview](http://techcrunch.com/2012/02/07/yippiemove-wants-to-become-the-twilio-of-email-migration/).

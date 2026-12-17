@@ -33,7 +33,7 @@ This is vastly simplified, but that should hopefully help you wrap your head aro
 
 ## A fully locked down deployment
 
-(You can find the files referenced below [here](https://github.com/vpetersson/rbac-example/tree/master/locked-down-nginx).)
+(You can find [the files referenced below](https://github.com/vpetersson/rbac-example/tree/master/locked-down-nginx) on GitHub.)
 
 First, we create namespace to stash our deployment into:
 
@@ -137,6 +137,6 @@ rules:
     verbs: ["get", "watch", "list"]
 ```
 
-As you can see, that provides explicit permission to read secrets. Other than that the setup is the same and you can find the full example [here](https://github.com/vpetersson/rbac-example/tree/master/only-secrets).
+As you can see, that provides explicit permission to read secrets. Other than that the setup is the same and you can find [the full example](https://github.com/vpetersson/rbac-example/tree/master/only-secrets) on GitHub.
 
 That's it. Hopefully this helped you get started with locking down your system using RBAC.

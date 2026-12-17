@@ -110,7 +110,7 @@ For the hackers out there, I’ve found that running something like [i3](https:/
 While having good equipment is always important, you tend to have more control over your equipment when working remotely than when you work in an office where everything is provided to you on your first day. You are going to spend a lot of time in front of your workstation. Your body will thank you for spending a bit more money and get:
 
 - A large 4K screen (they have crawled down a lot in price recently) on a monitor arm
-- A standing desk (I use [this](https://www.ikea.com/us/en/catalog/products/S29022520/) one from Ikea)
+- A standing desk (I use [this standing desk from Ikea](https://www.ikea.com/us/en/catalog/products/S29022520/))
 - A good ergonomic keyboard
 
 ## That’s a wrap!

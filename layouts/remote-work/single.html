@@ -1,3 +1,8 @@
 {{ define "main" }}
-{{ partial "pages/remote-work.html" . }}
+{{ partial "page-header.html" (dict "title" "Remote Work") }}
+<div class="bg-secondaryBG">
+  <div class="md:max-w-[665px] mx-4 sm:mx-6 md:mx-auto py-8 md:py-10 lg:py-20">
+    {{ partial "pages/remote-work.html" . }}
+  </div>
+</div>
 {{ end }}

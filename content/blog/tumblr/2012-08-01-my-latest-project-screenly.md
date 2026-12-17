@@ -20,6 +20,6 @@ The entire system is designed to be a ‘set and forget’-appliance. Once insta
 
 Here’s a video of an early version of Screenly in action:
 
-There are also screenshots and photos available of Screenly [here](https://picasaweb.google.com/102112347693505491575/Screenly01?authkey=Gv1sRgCNa2qp-j5vWUGQ).
+There are also [screenshots and photos available of Screenly](https://picasaweb.google.com/102112347693505491575/Screenly01?authkey=Gv1sRgCNa2qp-j5vWUGQ).
 
 For more information about Screenly, please visit the [Github-project](https://github.com/wireload/screenly-ose).

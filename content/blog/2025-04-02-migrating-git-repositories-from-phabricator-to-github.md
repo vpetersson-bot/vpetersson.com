@@ -70,7 +70,7 @@ This configuration keeps everything in sync while maintaining proper access cont
 
 ### Edge Cases
 
-One constraint with GitHub that you _may_ run into is the file size limit. Due to the way `git` is designed, you can't just _delete_ files in the git history without impacting various hashes. More on this can be found [here](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+One constraint with GitHub that you _may_ run into is the file size limit. Due to the way `git` is designed, you can't just _delete_ files in the git history without impacting various hashes. More on this can be found in [GitHub's guide to removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
 #### Soft limits
 

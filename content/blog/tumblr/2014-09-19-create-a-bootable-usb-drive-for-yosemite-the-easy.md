@@ -28,4 +28,4 @@ To my surprise, it appears as Apple also realized that this was messy and decide
 
 **Protip:** If you want to speed things up, use a Class 10 SD card instead of an USB drive. These cards are faster than most vanilla USB drives, and any modern Mac will boot off of them just fine.
 
-For more information on how to use this, please see [this](http://support.apple.com/kb/HT5856) page.
+For more information on how to use this, please see [this Apple support page](http://support.apple.com/kb/HT5856).

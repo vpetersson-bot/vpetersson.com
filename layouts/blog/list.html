@@ -3,6 +3,7 @@
 <div>
   <section class="content-feed-native">
     <div class="content-feed-container">
+      <h2 class="sr-only">All posts</h2>
       <div class="content-list">
         {{ $paginator := .Paginate .Pages 12 }}
         {{ range $paginator.Pages }}

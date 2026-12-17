@@ -23,7 +23,7 @@ The good news is that most services (at least the three mentioned) do support en
 
 ## Step 1: Fetch the certificates
 
-This was surprisingly challenging with Logentries. While they openly announce that they support encryption, the links to **where you can find said certificates** wasn’t as obvious. Long story short, you can find them [here](https://logentries.com/doc/certificates/). Unfortunately, they do simply give you a URL, but instead encourage you to copy and paste the certs by hand (which is of course far more error prone).
+This was surprisingly challenging with Logentries. While they openly announce that they support encryption, the links to **where you can find said certificates** wasn’t as obvious. Long story short, you can find them on [Logentries' certificates page](https://logentries.com/doc/certificates/). Unfortunately, they do simply give you a URL, but instead encourage you to copy and paste the certs by hand (which is of course far more error prone).
 
 The certificates that you need are the ones under ‘API certificate’.
 
@@ -41,7 +41,7 @@ With these certificates, we now need to generate a combined certificate that we�
 
     $ cat {intermediate.crt,api.crt} > logentries_full.crt
 
-If you’re lazy, you can also fetch mine from [here](https://gist.githubusercontent.com/vpetersson/e9965d8e27aa0a2a71c7/raw/c911ec6bb11c4866ff7c8cdc01052d8998887bf2/gistfile1.txt).
+If you’re lazy, you can also [fetch mine from GitHub Gist](https://gist.githubusercontent.com/vpetersson/e9965d8e27aa0a2a71c7/raw/c911ec6bb11c4866ff7c8cdc01052d8998887bf2/gistfile1.txt).
 
 The md5sum for this certificate should be:
 

@@ -38,7 +38,7 @@ We now need to enable UCARP in rc.conf by adding the following:
     ucarp\_upscript="/usr/local/bin/ucarp\_up.sh"
     ucarp\_downscript="/usr/local/bin/ucarp\_down.sh"
 
-I’m not going to go into too much details about the above variables. You can read more about them [here](http://www.freebsd.org/cgi/man.cgi?query=carp&sektion=4). You will however most likely need to change _ucarp_if_, _ucarp_src_, _ucarp_addr_, _ucarp_advskew_, and _ucarp_advbase_ to match your environment. They’re mostly self-explanatory. The only somewhat confusing ones I guess would be _ucarp_src_, which is the host’s IP and _ucarp_advskew_, which determines priority (the lower value will become master).
+I’m not going to go into too much details about the above variables. You can read more about them in the [carp(4) man page](http://www.freebsd.org/cgi/man.cgi?query=carp&sektion=4). You will however most likely need to change _ucarp_if_, _ucarp_src_, _ucarp_addr_, _ucarp_advskew_, and _ucarp_advbase_ to match your environment. They’re mostly self-explanatory. The only somewhat confusing ones I guess would be _ucarp_src_, which is the host’s IP and _ucarp_advskew_, which determines priority (the lower value will become master).
 
 Next, we need to create two script that will be triggered in the two different states.
 

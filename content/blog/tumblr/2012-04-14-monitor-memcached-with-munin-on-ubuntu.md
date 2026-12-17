@@ -14,7 +14,7 @@ Let me first admit that I am new to Munin. I’ve played around with most monito
 
 It appear as most stock-plugins are configured in _/etc/munin/plugin-conf.d/munin-node_. This isn’t the case for the Memcached plugin. Hence this post.
 
-Start by grabbing the Memcached plugin from [here](https://github.com/munin-monitoring/contrib/tree/master/plugins/memcached). Copy these files to _/usr/share/munin/plugins_.
+Start by grabbing [the Memcached plugin from GitHub](https://github.com/munin-monitoring/contrib/tree/master/plugins/memcached). Copy these files to _/usr/share/munin/plugins_.
 
 Next, install the required Memcached-perl plugin:
 

@@ -11,7 +11,7 @@ aliases:
 
 I’ve been using MongoDB now for some time in production. It’s great, and I really love how easy it is to set up and scale with replica sets etc.
 
-There is one thing that bugs me with MongoDB though. Instead of following the praxis of using Logrotate, they’ve decided to re-invent the wheel by building in a log rotation-feature (that is less powerful than Logrotate). The documentation on MongoDB’s log rotation-feature can be found [here](http://www.mongodb.org/display/DOCS/Logging), but the gist of it is that you send ‘_kill -SIGUSR1 PID_‘ to MongoDB and it will automatically rotate and rename the old logfile to something like ‘_mongod.log.2011-12-22T17-05-50_‘.
+There is one thing that bugs me with MongoDB though. Instead of following the praxis of using Logrotate, they’ve decided to re-invent the wheel by building in a log rotation-feature (that is less powerful than Logrotate). The documentation on MongoDB’s log rotation-feature can be found [in the MongoDB docs](http://www.mongodb.org/display/DOCS/Logging), but the gist of it is that you send ‘_kill -SIGUSR1 PID_‘ to MongoDB and it will automatically rotate and rename the old logfile to something like ‘_mongod.log.2011-12-22T17-05-50_‘.
 
 There are some issues with this. If we were to only rely on the built-in log rotation-feature, we would need to address the issues of vacuuming old files (as this is not supported). Moreover, the built-in logrotation feature doesn’t support compression of old logs, which means your old log files will take up a lot more space.
 

@@ -47,7 +47,7 @@ With your system up and running, let’s create a VM using `vmbuilder`:
         --hostname=test \
         --pass default
 
-_Due to [this](http://serverfault.com/questions/590114/vanilla-ubuntu-vm-builder-on-i7-aborts-aborts-with-pae/591369#591369) bug, you will need to use the “linux-image-generic” kernel instead of regular virtual one._
+_Due to [this PAE bug](http://serverfault.com/questions/590114/vanilla-ubuntu-vm-builder-on-i7-aborts-aborts-with-pae/591369#591369), you will need to use the “linux-image-generic” kernel instead of regular virtual one._
 
 Creating the VM will take some time. Once it has been created you can start the VM using `virsh` with:
 
@@ -87,7 +87,7 @@ With this config file, we can create a VM by simply running:
 
     $ sudo vmbuilder kvm ubuntu -c myfile.cfg
 
-A more complete config file, along with important hooks for re-generating SSH host keys on first boot can be found [here](https://help.ubuntu.com/community/JeOSVMBuilder#Using_configuration_files).
+A more complete config file, along with important hooks for re-generating SSH host keys on first boot can be found in the [JeOSVMBuilder documentation](https://help.ubuntu.com/community/JeOSVMBuilder#Using_configuration_files).
 
 There’s a lot more to `virsh` and `vmbuilder`, but this should help you get started.
 

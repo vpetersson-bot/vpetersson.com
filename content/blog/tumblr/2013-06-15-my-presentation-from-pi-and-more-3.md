@@ -10,4 +10,4 @@ aliases:
 
 I just finished delivering presentation from [Pi and More 3](http://www.piandmore.de/) in Trier, Germany. Here’s the slide deck.
 
-**Update:** As it turns out, the presentation was also recorded. You can find the video [here](https://www.youtube.com/watch?v=uld1nRJtP_o&feature=player_detailpage#t=1694s).
+**Update:** As it turns out, the presentation was also recorded. You can find [the video on YouTube](https://www.youtube.com/watch?v=uld1nRJtP_o&feature=player_detailpage#t=1694s).

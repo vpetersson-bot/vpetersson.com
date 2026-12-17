@@ -1,12 +1,12 @@
 {{/* Body of the remote-work page, rendered by remote-work/single.html. Kept here so that
      partials/markdown/body.html can turn it into the page's Markdown copy. */}}
-<div id="archives">
+<ul id="archives" class="flex flex-col gap-4">
   {{ range where site.RegularPages "Section" "blog" }}
     {{ if in .Params.tags "remote-work" }}
-  <li>
-    <span>{{ .Date.Format "02 Jan 2006" }}</span> &nbsp;
-    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  <li class="flex flex-col sm:flex-row sm:gap-4">
+    <span class="text-primaryText text-xs uppercase sm:w-28 sm:shrink-0 sm:pt-1">{{ .Date.Format "02 Jan 2006" }}</span>
+    <a href="{{ .RelPermalink }}" class="text-white hover:underline">{{ .Title }}</a>
   </li>
     {{ end }}
   {{ end }}
-</div>
+</ul>

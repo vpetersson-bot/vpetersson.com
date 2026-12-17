@@ -25,4 +25,4 @@ So how did it go? Turns out that it is almost three times as fast. It is nowhere
 
 ![](/assets/pi3-vs-pi3+.webp)
 
-The data is in Mbits/sec. You can find the raw numbers [here](https://gist.github.com/vpetersson/d6daa360bb207142faf6c555ff84b17f).
+The data is in Mbits/sec. You can find [the raw numbers](https://gist.github.com/vpetersson/d6daa360bb207142faf6c555ff84b17f) on GitHub Gist.

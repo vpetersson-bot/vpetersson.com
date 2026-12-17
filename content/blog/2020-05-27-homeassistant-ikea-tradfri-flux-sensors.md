@@ -80,7 +80,7 @@ echo "Now running: $(docker inspect home-assistant | jq '.[0].Image')"
 docker system prune -f
 ```
 
-You can find more information on how to run HA with Docker [here](https://www.home-assistant.io/docs/installation/docker/).
+You can find more information on [how to run HA with Docker](https://www.home-assistant.io/docs/installation/docker/).
 
 ## Configure Home Assistant to store events in MySQL/MariaDB
 
@@ -156,7 +156,7 @@ For the yellow-only lights, the configuration looks like this:
 
 As someone that [works from home](/remote-work/), I’m in control of my work environment. I want to ensure that it is optimized both for ergonomics and for health at large. One thing that I’ve been curious about for some time has been the impact of air quality. Many moons ago, I purchased a [Foobot](https://foobot.io/) to get some insight into this. While it did the job, and it does indeed integrate with HA, it was a bit cost prohibitive to put one of these in every room (not to mention that it is rather large). To solve this problem, I decided to [build my own](/2019/11/16/home-assistant-and-esphome/) that is both smaller and cheaper.
 
-(Since publishing the blog post, I’ve received a number of requests from people who wanted the same. As many users just wanted this off-the-shelf and not solder together the components, I’ve teamed up with the fine folks at Pi Supply to manufacture the sensor. You can pre-order from [here](https://uk.pi-supply.com/products/iot-home-air-quality-sensor-for-home-assistant).)
+(Since publishing the blog post, I’ve received a number of requests from people who wanted the same. As many users just wanted this off-the-shelf and not solder together the components, I’ve teamed up with the fine folks at Pi Supply to manufacture the sensor. You can [pre-order it from Pi Supply](https://uk.pi-supply.com/products/iot-home-air-quality-sensor-for-home-assistant).)
 
 With these sensors live, I’m able to do things like:
 
@@ -171,7 +171,7 @@ Again, make sure you’ve configured the MySQL/MariaDB recorder before you start
 
 One neat thing about HA is that it integrates with the Unifi Controller, such that you can configure actions ([Presence Detection](https://www.home-assistant.io/getting-started/presence-detection/)) based on who’s connected to the WiFi, which in turn maps to HA's own "Persons" feature. There are other ways to accomplish this, including Bluetooth and HA's mobile app, but given that I’m already using Unifi hardware, this was the obvious choice for me.
 
-Setting this up was straight forward, and the details can be found [here](https://www.home-assistant.io/integrations/unifi/). I must however note that I have had this integration break multiple times due to bugs.
+Setting this up was straight forward, and the details can be found in the [UniFi integration documentation](https://www.home-assistant.io/integrations/unifi/). I must however note that I have had this integration break multiple times due to bugs.
 
 The reason why I wanted to setup Presence Detection was such that I can trigger automation when arriving or leaving the home.
 

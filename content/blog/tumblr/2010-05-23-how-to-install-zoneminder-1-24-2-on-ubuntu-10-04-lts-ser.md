@@ -48,7 +48,7 @@ Configure Zoneminder:
     cd /usr/local/ZoneMinder-1.24.2
     ./configure --with-webdir=/var/www/zm --with-cgidir=/usr/lib/cgi-bin/ --with-webuser=www-data --with-webgroup=www-data ZM\_DB\_USER=zm ZM\_DB\_NAME=zm ZM\_DB\_PASS=yourpassword ZM\_SSL\_LIB=openssl
 
-Resolve a bug (discussed more [here](http://www.zoneminder.com/forums/viewtopic.php?p=55152)):
+Resolve a bug (discussed more [in the ZoneMinder forums](http://www.zoneminder.com/forums/viewtopic.php?p=55152)):
 
     joe src/zm_utils.cpp
 

@@ -14,6 +14,6 @@ A large part of last year spent working on a major update to YippieMove. The new
 
 Among one of the most exciting things with this release is the soon-to-be-release API, that will allow you to integrate YippieMove into more or less anything.
 
-For an overview of the new changes, please read [this](http://wireload.net/2012/01/yippiemove-the-future-of-email-migration/) blog-post.
+For an overview of the new changes, please read [this blog-post](http://wireload.net/2012/01/yippiemove-the-future-of-email-migration/).
 
 If you just want to see YippieMove with your own eyes, simply visit [YippieMove](http://www.yippiemove.com).

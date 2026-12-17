@@ -1,0 +1,28 @@
+{{- /*
+  GitHub star count for a repo ("owner/name"), fetched at build time.
+
+  This used to be fetched in the browser, but the unauthenticated GitHub API
+  allows 60 requests an hour per IP, so visitors (and PageSpeed Insights)
+  regularly got 403s logged to the console. The site is rebuilt daily, which
+  keeps the counts fresh enough. Set HUGO_GITHUB_TOKEN to authenticate; a
+  failed request renders "—" rather than failing the build.
+*/ -}}
+{{- $repo := . -}}
+{{- $out := "—" -}}
+{{- $opts := dict "headers" (dict "Accept" "application/vnd.github+json") -}}
+{{- with getenv "HUGO_GITHUB_TOKEN" -}}
+  {{- $opts = dict "headers" (dict "Accept" "application/vnd.github+json" "Authorization" (printf "Bearer %s" .)) -}}
+{{- end -}}
+{{- with try (resources.GetRemote (printf "https://api.github.com/repos/%s" $repo) $opts) -}}
+  {{- with .Err -}}
+    {{- warnf "github-star-count: %s: %s" $repo . -}}
+  {{- else with .Value -}}
+    {{- $stars := (. | transform.Unmarshal).stargazers_count -}}
+    {{- if ge $stars 1000 -}}
+      {{- $out = printf "%.1fk" (div (float $stars) 1000) -}}
+    {{- else -}}
+      {{- $out = string $stars -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

@@ -14,24 +14,21 @@
   {{ if hugo.IsProduction }}{{ $critical = $critical | minify }}{{ end }}
   <style>{{ $critical.Content | safeCSS }}</style>
 
-  {{/* Primary CSS: above-fold styles (render-blocking, small) */}}
+  {{/* Site CSS: one render-blocking stylesheet. Everything used to be split
+       into an above-fold "primary" file and an async "deferred" one, but the
+       deferred half styled things that are on screen at load (the desktop
+       header search box, the about and speaking pages, post typography), so
+       the page reflowed when it arrived: CLS of 0.15-0.9 on desktop. Keep it
+       as one file; the cascade order is unchanged. */}}
   {{ $sass := resources.Get "css/main.scss" | toCSS }}
   {{ $tailwind := resources.Get "css/tailwind.css" | css.TailwindCSS }}
-  {{ $primary := slice $sass $tailwind | resources.Concat "css/primary.css" }}
+  {{ $deferred := resources.Get "css/deferred.scss" | toCSS }}
+  {{ $native := resources.Get "css/native.css" }}
+  {{ $primary := slice $sass $tailwind $deferred $native | resources.Concat "css/primary.css" }}
   {{ if hugo.IsProduction }}
     {{ $primary = $primary | minify | fingerprint }}
   {{ end }}
   <link rel="stylesheet" href="{{ $primary.RelPermalink }}">
-
-  {{/* Deferred CSS: page-specific styles (non-render-blocking) */}}
-  {{ $deferred := resources.Get "css/deferred.scss" | toCSS }}
-  {{ $native := resources.Get "css/native.css" }}
-  {{ $deferredBundle := slice $deferred $native | resources.Concat "css/deferred-bundle.css" }}
-  {{ if hugo.IsProduction }}
-    {{ $deferredBundle = $deferredBundle | minify | fingerprint }}
-  {{ end }}
-  <link rel="stylesheet" href="{{ $deferredBundle.RelPermalink }}" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="{{ $deferredBundle.RelPermalink }}"></noscript>
 
   {{/* Preload LCP hero image on homepage */}}
   {{ if .IsHome }}
@@ -147,8 +144,9 @@
 
   <!-- Resource hints for third-party origins -->
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  {{/* No crossorigin: these origins only serve <img> loads, which can't reuse a CORS connection. */}}
   {{ if or .IsHome (eq .Section "podcast") }}
-  <link rel="preconnect" href="https://img.youtube.com" crossorigin>
+  <link rel="preconnect" href="https://img.youtube.com">
   {{ end }}
 
   {{ partial "google-analytics.html" . }}

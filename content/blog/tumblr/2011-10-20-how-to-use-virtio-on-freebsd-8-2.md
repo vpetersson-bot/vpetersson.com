@@ -20,11 +20,11 @@ For some time, the Linux-community have been using the [Virtio](http://wiki.libv
 
 Unfortunately the FreeBSD-community haven’t been able to utilize this, as there were no port for this. Luckily that just changed and here’s how you enable it.
 
-Just as a disclosure, I’ve only tried the I/O driver on [CloudSigma](http://www.cloudsigma.com), and it seems to be stable both on 8.2 and 9.0-RC1. According to other [this](http://kdl.nobugware.com/post/2011/10/14/freebsd-90-guest-virtio-support-in-KVM/) post, the network driver should work too though. It should however be said that the I/O performance on 8.2 is **significantly slower** than on 9.0-RC1.
+Just as a disclosure, I’ve only tried the I/O driver on [CloudSigma](http://www.cloudsigma.com), and it seems to be stable both on 8.2 and 9.0-RC1. According to [this post about FreeBSD 9.0 VirtIO support](http://kdl.nobugware.com/post/2011/10/14/freebsd-90-guest-virtio-support-in-KVM/), the network driver should work too though. It should however be said that the I/O performance on 8.2 is **significantly slower** than on 9.0-RC1.
 
 ## Grab the source code
 
-I spoke briefly about how to compile the kernel in [this](https://vpetersson.com/2010/09/27/setting-up-a-redundant-nas-with-hast-with-carp/) article, but you only need to fetch the source code. You don’t actually need to recompile the system like the article says.
+I spoke briefly about how to compile the kernel in [this article on setting up a redundant NAS](https://vpetersson.com/2010/09/27/setting-up-a-redundant-nas-with-hast-with-carp/), but you only need to fetch the source code. You don’t actually need to recompile the system like the article says.
 
 ## Grab the Virtio-patch
 

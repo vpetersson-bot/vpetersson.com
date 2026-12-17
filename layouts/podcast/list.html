@@ -10,7 +10,7 @@
         Hey there! I'm Viktor, a proud nerd and seasoned entrepreneur with a knack for quirky innovation. From launching YippieMove, a pioneering email migration service, to co-creating Blotter, a top 10 Mac App Store productivity app, my journey has been all about embracing uncharted opportunities. Now, I lead Screenly, a leading secure digital signage product trusted by NASA, and developed Anthias, a top-ranked open-source digital signage solution. "Nerding Out with Viktor" is where I dive into the tech world, breaking down complex concepts with leading experts. Join me for some fun and insightful conversations!
       </p>
       <div class="podcast-hero-links">
-        <h5 class="podcast-hero-links-title">Play On</h5>
+        <h3 class="podcast-hero-links-title">Play On</h3>
         {{ partial "podcast-links.html" (dict "img_variant" "white" "source" .Title) }}
       </div>
     </div>
@@ -22,7 +22,7 @@
         alt="Viktor Petersson"
         width="{{ $pod400.Width }}"
         height="{{ $pod400.Height }}"
-        loading="lazy"
+        fetchpriority="high"
       />
     </div>
   </div>

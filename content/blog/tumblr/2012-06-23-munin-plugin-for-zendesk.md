@@ -15,7 +15,7 @@ aliases:
 
 In recent time, I’ve really started to appreciate Munin. I’ve deployed Munin in multiple architectures already, and I still get impressed every time by how easy it is to setup.
 
-I also really like how easy it is to write plugins. For a crash-course in writing plugins for Munin, take a look at [this](http://munin-monitoring.org/wiki/HowToWritePlugins) page.
+I also really like how easy it is to write plugins. For a crash-course in writing plugins for Munin, take a look at [this page on writing Munin plugins](http://munin-monitoring.org/wiki/HowToWritePlugins).
 
 Since I first deployed Munin to monitor [YippieMove](http://www.yippiemove.com)‘s architecture, I’ve written a handful of custom plugins to visualize various datapoints. However, one thing I’ve been wanting for some time was to a tool to visualize the volume of support tickets. Since we use [Zendesk](http://www.zendesk.com/) for support and the fact that they already got an API, all data I needed was already accessible.
 
