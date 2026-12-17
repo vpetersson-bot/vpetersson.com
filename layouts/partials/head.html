@@ -42,12 +42,10 @@
   {{ end }}
 
   <!-- Self-hosted fonts (bun-managed @fontsource-variable packages, see hugo.toml mounts) -->
-  {{ if .IsHome }}
+  {{/* Both families render above the fold on every page (headings and nav),
+       so preload both: a late swap re-lays out the header and shifts the page. */}}
   <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  {{ end }}
-  {{ if not .IsHome }}
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  {{ end }}
 
   {{/* Title: unique per page type */}}
   {{ if .IsHome }}

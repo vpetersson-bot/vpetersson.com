@@ -1,0 +1,767 @@
+// _blog.scss — Article styles for blog posts and podcast episode pages.
+// Part of the render-blocking primary bundle: the post title, meta and
+// opening paragraphs are above the fold, so loading these async (as
+// deferred.scss does) restyled them after first paint and shifted the
+// page (CLS).
+
+.blog-post, .podcast-page {
+  font-family: $font-body;
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    color: $white;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+
+    @media (min-width: $breakpoint-md) {
+      font-size: 3.5rem;
+    }
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    margin-top: 3rem;
+    margin-bottom: 1.25rem;
+
+    @media (min-width: $breakpoint-md) {
+      font-size: 1.75rem;
+    }
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+
+    @media (min-width: $breakpoint-md) {
+      font-size: 1.5rem;
+    }
+  }
+
+  h4 {
+    font-size: 1.25rem;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+
+    @media (min-width: $breakpoint-md) {
+      font-size: 1.5rem;
+    }
+  }
+
+  h5 {
+    font-size: 1.125rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+
+    @media (min-width: $breakpoint-md) {
+      font-size: 1.25rem;
+    }
+  }
+
+  h6 {
+    font-size: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: $text-primary;
+  }
+
+  /* Paragraphs */
+  p {
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+    color: $text-primary;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  /* Links */
+  a {
+    color: $white;
+    text-decoration: underline;
+    text-decoration-color: $purple;
+    text-underline-offset: 2px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $purple-ui;
+      text-decoration-color: $white;
+      text-decoration-thickness: 2px;
+    }
+  }
+
+  .tag {
+    text-decoration: none;
+    color: var(--color-primary-ui);
+
+    &:hover {
+      color: var(--color-white);
+      text-decoration: none;
+    }
+  }
+
+  /* Inline formatting */
+  strong, b {
+    color: $white;
+    font-weight: 600;
+  }
+
+  em, i {
+    color: inherit;
+  }
+
+  /* Details/Summary (e.g. collapsible sections) */
+  details {
+    margin: 1.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.02);
+
+    summary {
+      cursor: pointer;
+      color: $white;
+      font-weight: 500;
+      padding: 0.5rem 0;
+
+      &:hover {
+        color: $purple-ui;
+      }
+    }
+
+    &[open] summary {
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 0.75rem;
+    }
+  }
+
+  /* Lists */
+  ul, ol {
+    margin-bottom: 1.5rem;
+    padding-left: 1.5rem;
+    line-height: 1.6;
+
+    > li {
+      margin-bottom: 0.5rem;
+      color: $text-primary;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Collapse paragraph margins inside list items so the
+         absolutely-positioned counter aligns with the first line */
+      > p:first-child {
+        margin-top: 0;
+      }
+
+      > p:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    /* Nested lists need spacing above but no extra bottom margin */
+    ul, ol {
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+    }
+  }
+
+  ul {
+    list-style: none;
+
+    > li {
+      position: relative;
+      padding-left: 1.5rem;
+
+      &::before {
+        content: '•';
+        color: $purple;
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 1.2rem;
+        line-height: 1.7;
+      }
+    }
+
+    ul {
+      list-style: none;
+
+      > li::before {
+        content: '◦';
+        font-size: 1rem;
+      }
+
+      ul {
+        > li::before {
+          content: '▪';
+          font-size: 0.9rem;
+        }
+      }
+    }
+  }
+
+  ol {
+    list-style: none;
+    counter-reset: item;
+
+    > li {
+      position: relative;
+      padding-left: 2rem;
+
+      &::before {
+        content: counter(item) '.';
+        counter-increment: item;
+        color: $purple;
+        font-weight: 600;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1.5rem;
+        text-align: left;
+        line-height: 1.7;
+      }
+    }
+
+    ol {
+      list-style: none;
+      counter-reset: item;
+
+      > li::before {
+        content: counter(item, lower-alpha) '.';
+      }
+
+      ol {
+        counter-reset: item;
+
+        > li::before {
+          content: counter(item, lower-roman) '.';
+        }
+      }
+    }
+  }
+
+  /* Task Lists */
+  .task-list {
+    list-style: none;
+    padding-left: 0;
+
+    li {
+      position: relative;
+      padding-left: 2rem;
+      margin-bottom: 0.5rem;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .task-list-item-checkbox {
+      position: absolute;
+      left: 0;
+      top: 0.2rem;
+      width: 1.2rem;
+      height: 1.2rem;
+      margin: 0;
+      accent-color: $purple;
+    }
+  }
+
+  /* Images */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5rem 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+  }
+
+  /* Image captions */
+  img + em {
+    display: block;
+    font-size: 0.875rem;
+    color: rgba(214, 214, 214, 0.7);
+    text-align: center;
+    margin-top: -1rem;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+  }
+
+  /* Videos */
+  iframe {
+    max-width: 100%;
+    margin: 1.5rem 0;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Blockquotes */
+  blockquote {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, rgba(93, 95, 239, 0.1) 0%, rgba(93, 95, 239, 0.05) 100%);
+    border-left: 4px solid $purple;
+    border-radius: 8px;
+    color: $white;
+    font-style: italic;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    &::before {
+      content: '\201C';
+      font-size: 3rem;
+      color: $purple;
+      position: absolute;
+      top: -0.5rem;
+      left: 1rem;
+      opacity: 0.3;
+      line-height: 1;
+    }
+
+    p {
+      margin: 0;
+      padding-left: 2rem;
+    }
+
+    footer, cite {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: $text-primary;
+      font-style: normal;
+
+      &::before {
+        content: '— ';
+      }
+    }
+  }
+
+  /* Code */
+  code {
+    background: rgba(93, 95, 239, 0.15);
+    color: #c084fc;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    border-radius: 6px;
+    font-family: $font-mono;
+    font-weight: 500;
+    border: 1px solid rgba(93, 95, 239, 0.2);
+  }
+
+    /* ========================================
+     CODE BLOCKS
+     ======================================== */
+
+  /* .highlight is the outermost container Hugo generates.
+     JS later inserts .code-block-wrapper + .code-block-header inside it.
+     We style .highlight as the rounded container so corners are clean
+     both before and after JS enhancement. */
+
+  .highlight {
+    margin: 2rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--color-gray-900);
+    border: 1px solid rgba(93, 95, 239, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+
+    pre {
+      background: transparent;
+      margin: 0;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 1.5rem;
+      overflow-x: auto;
+      color: var(--color-gray-300);
+      font-family: $font-mono;
+      font-size: 0.875rem;
+      line-height: 1.6;
+
+      code {
+        background: transparent;
+        padding: 0;
+        color: inherit;
+        font-size: inherit;
+        border-radius: 0;
+        border: none;
+      }
+    }
+
+    /* Syntax highlighting tokens.
+       Measured on rendered posts against both code backgrounds (#000212 and #1A1B2A).
+       Keywords were 4.27/3.52:1, comments 3.95/3.91:1 and operators 4.87/4.02:1 — all
+       under the 4.5:1 AA floor for this 14px text. The values below clear it while
+       keeping each token's role distinct and comments recessive. */
+    .k, .kn, .kp, .kr, .kv { color: var(--color-primary-ui); font-weight: 600; }
+    .s, .s1, .s2, .sa, .sb, .sc, .dl, .sd, .se, .sh, .si, .sx { color: #7dd3fc; }
+    .m, .mf, .mh, .mi, .mo, .mb, .il { color: #a78bfa; }
+    .c, .c1, .cm, .cp, .cs { color: rgba(214, 214, 214, 0.7); font-style: italic; }
+    .nf, .fm { color: #c084fc; font-weight: 500; }
+    .n, .na, .nb, .nc, .no, .nd, .ni, .ne, .nl, .nn, .nx, .py, .nt, .nv, .vc, .vg, .vi, .vm { color: var(--color-gray-300); }
+    .nc { color: #fbbf24; font-weight: 500; }
+    .o, .ow { color: #9d7cf8; }
+    .bp { color: #60a5fa; }
+    .err { background: rgba(239, 68, 68, 0.15); color: #f87171; }
+
+    .lineno {
+      // 0.4 measures 2.87:1 on the code background. Chroma line numbers are off in
+      // hugo.toml so this does not currently render, but the value would fail AA
+      // the moment lineNos is enabled.
+      color: rgba(214, 214, 214, 0.6);
+      user-select: none;
+      margin-right: 1rem;
+      padding-right: 0.5rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  /* JS-injected wrapper lives inside .highlight — no extra border/shadow needed */
+  .code-block-wrapper {
+    position: relative;
+    background: var(--color-gray-900);
+  }
+
+  .code-block-header {
+    background: var(--color-gray-800);
+    border-bottom: 1px solid rgba(93, 95, 239, 0.2);
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+
+    .language-label {
+      color: var(--color-primary-ui);
+      font-weight: 500;
+      font-family: $font-mono;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .copy-button {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--color-gray-300);
+      padding: 0.375rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+
+      &:hover {
+        background: rgba(93, 95, 239, 0.1);
+        border-color: var(--color-primary);
+        color: var(--color-white);
+      }
+
+      &:active {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: var(--color-white);
+      }
+    }
+  }
+
+  /* Standalone pre (no .highlight wrapper — rare in Hugo but possible) */
+  pre:not(.highlight pre) {
+    background: var(--color-gray-900);
+    color: var(--color-gray-300);
+    padding: 1.5rem;
+    overflow-x: auto;
+    margin: 2rem 0;
+    border-radius: 12px;
+    border: 1px solid rgba(93, 95, 239, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    font-family: $font-mono;
+    font-size: 0.875rem;
+    line-height: 1.6;
+
+    code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+      border-radius: 0;
+      border: none;
+    }
+  }
+
+  /* Responsive code blocks */
+  @media (max-width: 768px) {
+    .highlight {
+      margin: 1.5rem -1rem;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+    }
+
+    .code-block-header {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+
+      .copy-button {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.7rem;
+      }
+    }
+
+    .highlight pre,
+    pre:not(.highlight pre) {
+      padding: 1rem;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .highlight {
+      margin: 1rem -0.5rem;
+    }
+
+    .highlight pre,
+    pre:not(.highlight pre) {
+      padding: 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    .code-block-header {
+      padding: 0.5rem 0.75rem;
+    }
+  }
+
+  /* ========================================
+     TABLES
+     ======================================== */
+
+  // Every Markdown table sits in one of these (_markup/render-table.html):
+  // a wide table scrolls sideways inside it instead of overflowing the page.
+  .table-responsive {
+    margin: 1.5rem 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+
+    &:focus-visible {
+      outline: 2px solid $purple;
+      outline-offset: 2px;
+    }
+  }
+
+  // Tables with more than four columns use up to 1100px, centred on the
+  // text column, rather than squeezing into its 665px.
+  .table-wide {
+    // A string: LibSass cannot evaluate a CSS min() over mixed units.
+    $wide: "min(1100px, calc(100vw - 2rem))";
+
+    width: #{$wide};
+    margin-left: calc((100% - #{$wide}) / 2);
+
+    th {
+      white-space: normal;
+      min-width: 6rem;
+    }
+
+    td {
+      min-width: 6rem;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  table thead {
+    background: linear-gradient(135deg, $purple 0%, rgba(93, 95, 239, 0.8) 100%);
+  }
+
+  table th {
+    padding: 0.875rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: $white;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    vertical-align: bottom;
+    border: none;
+    white-space: nowrap;
+    position: relative;
+
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 25%;
+      height: 50%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+
+  table td {
+    padding: 0.875rem 1rem;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: $text-primary;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    vertical-align: top;
+  }
+
+  table tbody tr {
+    transition: background-color 0.2s ease;
+
+    &:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+  }
+
+  table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Forms */
+  input, textarea, select {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: $white;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.2s ease;
+
+    &:focus {
+      outline: none;
+      border-color: $purple;
+      box-shadow: 0 0 0 3px rgba(93, 95, 239, 0.1);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    &::placeholder {
+      color: rgba(214, 214, 214, 0.5);
+    }
+  }
+
+  textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  /* Horizontal Rules */
+  hr {
+    margin: 3rem 0;
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  }
+
+  /* Modern Utilities */
+  .callout {
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-radius: 8px;
+    border-left: 4px solid $purple;
+    background: rgba(93, 95, 239, 0.1);
+
+    &.info {
+      border-left-color: #3b82f6;
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    &.warning {
+      border-left-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    &.error {
+      border-left-color: #ef4444;
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    &.success {
+      border-left-color: #10b981;
+      background: rgba(16, 185, 129, 0.1);
+    }
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: $purple;
+    color: $white;
+    border-radius: 9999px;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+  }
+}
+
+/* Podcast Author Image */
+.podcast-page {
+  .author-img {
+    border-radius: 100%;
+    width: 162px;
+    height: 162px;
+  }
+}
