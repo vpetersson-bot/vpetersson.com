@@ -523,3 +523,9 @@
       publication: BitTorrent - Sync Dev
       title: "Securely Deploying Sync"
       link: https://www.resilio.com/blog/sync-dev-securely-deploying-sync
+    - type: guest post
+      publication: Weave
+      title: "How Weave Net Enables a Global Docker Cluster with OnApp"
+    - type: guest post
+      publication: Weave
+      title: "Living on the Edge - How Screenly Monitors Edge IoT Devices with Prometheus"
