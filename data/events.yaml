@@ -18,6 +18,11 @@
   events:
     - type: press
       publication: invidis
+      title: "Digital Signage Cybersecurity: Time for a Cultural Shift"
+      date: "2026-12-28"
+      link: https://invidis.com/news/2026/12/digital-signage-cybersecurity-time-for-a-cultural-shift/
+    - type: press
+      publication: invidis
       title: "Screenly CEO Viktor Petersson on Cyberattacks: \"This is a Taste of 2027\""
       date: "2026-12-21"
       link: https://invidis.com/news/2026/12/screenly-ceo-viktor-petersson-on-the-cyberattacks-this-is-a-taste-of-2027/
@@ -518,11 +523,3 @@
       publication: BitTorrent - Sync Dev
       title: "Securely Deploying Sync"
       link: https://www.resilio.com/blog/sync-dev-securely-deploying-sync
-    - type: guest post
-      publication: Weave
-      title: "How Weave Net Enables a Global Docker Cluster with OnApp"
-      link: https://www.weave.works/blog/weave-global-docker-cluster/
-    - type: guest post
-      publication: Weave
-      title: "Living on the Edge - How Screenly Monitors Edge IoT Devices with Prometheus"
-      link: https://www.weave.works/blog/living-on-the-edge-how-screenly-monitors-edge-iot-devices-with-prometheus

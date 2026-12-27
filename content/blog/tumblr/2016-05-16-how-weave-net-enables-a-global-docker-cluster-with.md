@@ -12,6 +12,6 @@ aliases:
   - /2016/05/16/how-weave-net-enables-a-global-docker-cluster-with-onapp/
 ---
 
-[How Weave Net Enables a Global Docker Cluster with OnApp](https://www.weave.works/weave-global-docker-cluster/)
+*How Weave Net Enables a Global Docker Cluster with OnApp*
 
 I guest blogged a bit on Weave’s blog today.
